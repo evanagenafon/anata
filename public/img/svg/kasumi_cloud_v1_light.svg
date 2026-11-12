@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 124" width="240" height="124" style="color:#FFEFF3" role="img" aria-labelledby="title">
+  <title id="title">横長の霞雲</title>
+  <g fill="currentColor">
+    <rect x="60" y="10" width="130" height="22" rx="11"/>
+    <path d="M116 31C133 31 133 51 116 51H155C138 51 138 31 155 31Z"/>
+    <rect x="20" y="50" width="200" height="22" rx="11"/>
+    <path d="M69 71C86 71 86 91 69 91H108C91 91 91 71 108 71Z"/>
+    <rect x="40" y="90" width="120" height="22" rx="11"/>
+  </g>
+</svg>

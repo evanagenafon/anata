@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" style="color:#FFEFF3" role="img" aria-labelledby="title">
+  <title id="title">桜の花</title>
+  <defs>
+    <path id="petal" d="M100 112C78 98 65 79 70 58C73 39 89 30 100 30C111 30 127 39 130 58C135 79 122 98 100 112Z"/>
+  </defs>
+  <g fill="currentColor">
+    <use href="#petal"/><use href="#petal" transform="rotate(72 100 100)"/>
+    <use href="#petal" transform="rotate(144 100 100)"/>
+    <use href="#petal" transform="rotate(216 100 100)"/>
+    <use href="#petal" transform="rotate(288 100 100)"/>
+    <circle cx="100" cy="100" r="27"/>
+  </g>
+  <g opacity=".72">
+    <g fill="none" stroke="#E9718B" stroke-width="2.4" stroke-linecap="round">
+      <path d="M100 121V88M100 121Q91 109 89 91M100 121Q109 109 111 91M100 121Q82 117 79 101M100 121Q118 117 121 101M83 117Q100 131 117 117"/>
+    </g>
+    <g fill="#E9718B"><circle cx="100" cy="85" r="3.6"/><circle cx="89" cy="88" r="3.4"/><circle cx="111" cy="88" r="3.4"/><circle cx="79" cy="98" r="3.4"/><circle cx="121" cy="98" r="3.4"/></g>
+  </g>
+</svg>
