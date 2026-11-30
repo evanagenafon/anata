@@ -1,0 +1,185 @@
+/* ============================================================
+   /privacy — 個人情報保護方針
+   出張査定の LP（/lp/shucchou-kaitori）と同じ色と書体。グローバル CSS はページを離れても
+   残るので、すべて .pv の内側に閉じる。
+   ============================================================ */
+
+html:has(.pv),
+body:has(.pv) {
+  background: #e9dfd0;
+}
+
+.pv {
+  /* 語の途中では折り返さない。折り返してよい場所は phrase.tsx が入れる目印だけ（Safari でも同じ位置で折れる） */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-break: strict;
+  --paper: #fbf7ef;
+  --ink: #2a1d1a;
+  --sub: #5d4f49;
+  --line: rgba(42, 29, 26, 0.13);
+  --enji: #7a1526;
+  --gold: #a8802c;
+  --gold-light: #ecd9a6;
+  --serif: var(--font-noto-serif-jp), "Hiragino Mincho ProN", serif;
+
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-noto-sans-jp), sans-serif;
+  font-size: 16.5px;
+  font-feature-settings: "palt";
+  line-height: 1.9;
+  color-scheme: light;
+  box-shadow: 0 0 40px rgba(60, 30, 10, 0.12);
+}
+.pv :focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.pv-top {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+.pv-top img {
+  display: block;
+  width: 132px;
+  height: auto;
+}
+
+.pv-main {
+  padding: 40px clamp(20px, 6vw, 56px) 48px;
+}
+.pv-en {
+  margin: 0 0 6px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.pv h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.pv h1::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 3px;
+  margin-top: 14px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+}
+.pv-lead {
+  margin: 22px 0 0;
+}
+.pv section {
+  margin-top: 34px;
+}
+.pv h2 {
+  margin: 0 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--enji);
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.pv p {
+  margin: 0;
+  text-wrap: pretty;
+}
+.pv section p + p,
+.pv section ul + p {
+  margin-top: 10px;
+}
+.pv ul {
+  margin: 10px 0 0;
+  padding: 14px 16px 14px 14px;
+  border-radius: 10px;
+  background: var(--paper);
+  list-style: none;
+}
+.pv li {
+  position: relative;
+  padding-left: 18px;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+.pv li + li {
+  margin-top: 8px;
+}
+.pv li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.68em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.pv-contact {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.pv-contact > div {
+  display: grid;
+  grid-template-columns: 5em 1fr;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.7;
+}
+.pv-contact dt {
+  color: var(--enji);
+  font-weight: 700;
+}
+.pv-contact dd {
+  margin: 0;
+}
+.pv-contact a {
+  color: var(--enji);
+  font-weight: 700;
+  font-size: 1.15em;
+  font-variant-numeric: lining-nums;
+}
+.pv .pv-date {
+  margin-top: 28px;
+  color: var(--sub);
+  font-size: 14.5px;
+  text-align: right;
+}
+.pv-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 54px;
+  margin-top: 28px;
+  border: 1.5px solid var(--enji);
+  border-radius: 10px;
+  color: var(--enji);
+  font-weight: 700;
+}
+.pv-back i {
+  font-size: 22px;
+  line-height: 1;
+}
+.pv-footer {
+  padding: 22px 16px;
+  background: #1f1614;
+  color: rgba(233, 224, 214, 0.7);
+  font-size: 12px;
+  text-align: center;
+}

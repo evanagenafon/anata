@@ -1,0 +1,770 @@
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import "./shucchou.css";
+import { phrased } from "@/app/_text/phrase";
+
+// 確認用のページなので、公開するまでは検索エンジンに載せない
+export const metadata: Metadata = {
+  title: "貴金属・ブランド品・古銭の出張査定｜あなたの鑑定士 関目店",
+  description:
+    "大阪府全域へ出張買取。金・貴金属からブランド品・時計・ゲーム機・骨董品まで、ご自宅でまとめて査定します。査定無料・しつこい営業なし。",
+  robots: { index: false, follow: false },
+};
+
+const TEL = "0120-921-464";
+const TEL_HREF = "tel:0120921464";
+const MAP_URL = "https://www.google.com/maps?cid=1811997118710577813";
+// LINE 公式アカウントの友だち追加
+const LINE_HREF = "https://lin.ee/S1UuIhV";
+
+// PC で左に出す目次
+const NAV = [
+  { href: "#flow", label: "出張査定の流れ" },
+  { href: "#honest", label: "正直価格について" },
+  { href: "#items", label: "査定できるお品物" },
+  { href: "#reasons", label: "選ばれる理由" },
+  { href: "#voices", label: "お客様の声" },
+  { href: "#area", label: "対応エリア" },
+];
+
+const WORRIES = [
+  { icon: "ri-walk-line", text: "店まで持っていくのが大変" },
+  { icon: "ri-stack-line", text: "量が多くて運べない" },
+  { icon: "ri-home-4-line", text: "実家の片付けでまとめて見てほしい" },
+  { icon: "ri-question-line", text: "売れるかわからないものが多い" },
+  { icon: "ri-emotion-unhappy-line", text: "無理に売らされそうで不安" },
+  { icon: "ri-money-cny-circle-line", text: "まずは金額だけ知りたい" },
+];
+
+const STEPS = [
+  { icon: "ri-phone-line", title: "電話またはLINEでご相談", text: "ご都合のよい日時を伺います。" },
+  { icon: "ri-search-eye-line", title: "ご自宅へ訪問してその場で査定", text: "一点ずつ、目の前で拝見します。" },
+  { icon: "ri-hand-coin-line", title: "金額に納得した場合のみお買取り", text: "お断りでも費用は0円です。" },
+];
+
+// 写真つきで見せる品目。写真は public/img/shucchou/items/ に正方形で置いてある
+const ITEMS = [
+  { img: "gold", label: "金・プラチナ" },
+  { img: "coin", label: "記念金貨" },
+  { img: "kosen", label: "古銭・旧銀貨" },
+  { img: "jewelry", label: "宝石・ジュエリー" },
+  { img: "watch", label: "時計" },
+  { img: "bag", label: "ブランドバッグ" },
+  { img: "broken", label: "壊れた貴金属" },
+  { img: "megane", label: "金縁メガネ" },
+  { img: "ticket", label: "商品券・金券" },
+  { img: "teleca", label: "テレカ" },
+  { img: "toreca", label: "トレカ" },
+  { img: "game", label: "ゲーム機" },
+  { img: "camera", label: "カメラ" },
+  { img: "kotto", label: "骨董品" },
+  { img: "tableware", label: "ブランド食器" },
+  { img: "gakki", label: "楽器" },
+  { img: "kougu", label: "電動工具" },
+  { img: "cosme", label: "香水・化粧品" },
+];
+
+const MORE_ITEMS = [
+  "メッキアクセサリー",
+  "ブランド衣類",
+  "ブランド靴",
+  "着物",
+  "掛け軸",
+  "勲章・メダル",
+  "家電",
+  "スポーツ用品",
+];
+
+const REASONS = [
+  { icon: "ri-home-heart-line", title: "ご自宅まで伺うので、持ち運び不要" },
+  { icon: "ri-chat-smile-2-line", title: "査定だけでもOK。売却の強要はしません" },
+  { icon: "ri-search-eye-line", title: "一点ずつ丁寧に査定し、価格の理由もご説明" },
+  { icon: "ri-stack-line", title: "実家整理や大量査定にも対応" },
+  { icon: "ri-map-pin-2-line", title: "関目に実店舗。大阪全域の相談先として安心" },
+];
+
+const SCENES = [
+  "母のアクセサリーがたくさんあり、店に持ち込めないので来てほしい",
+  "実家整理で出てきた金貨や古銭をまとめて査定してほしい",
+  "足が悪く、店舗まで行くのが大変",
+  "まずは売れるものか知りたい",
+];
+
+const PROMISES = [
+  "査定は無料です",
+  "ご納得いただけない場合はお売りいただかなくて大丈夫です",
+  "しつこい営業はいたしません",
+  "査定内容は丁寧にご説明します",
+  "ご相談内容や個人情報は厳重に管理します",
+];
+
+// Google の口コミ（一部抜粋）。==〜== はマーカー、"（中略）" は省略した印
+const VOICES = [
+  {
+    name: "S",
+    stars: 5,
+    tone: "a",
+    lines: [
+      "初めて伺いました。",
+      "オーナーの方が対応してくださり、",
+      "指輪二本を売却させていただきました。",
+      "他店とは専門知識が違い==納得いく売却価格==でした。",
+      "（中略）",
+      "プロの鑑定士さんに出会えた事に感謝致します。",
+      "==凄く安心できるお店==です。",
+    ],
+    note: "",
+  },
+  {
+    name: "M",
+    stars: 4,
+    tone: "b",
+    lines: [
+      "スタッフの方の対応が==とても親切==で、",
+      "査定の内容もきちんと説明してくださいました。",
+      "（中略）",
+      "全く急かされることなく、",
+      "==自分のペースで考えさせてもらえた==のが助かりました。",
+      "商品券については",
+      // 先頭の「^」は、文字を少し縮めてでも1行に収める行
+      "^==広告どおり100%で買い取ってもらえた==※上に、",
+      "^切手の方も思っていたより高い金額を",
+      "提示していただけて、",
+      "結果的にこちらでお願いしてよかったと感じています。",
+    ],
+    note: "※ 商品券の100%買取は、過去に行ったイベントです。定期的に行っていますが、時期によっては実施していない場合があります。",
+  },
+];
+
+const AREAS = [
+  { name: "大阪市内", towns: "全24区" },
+  { name: "北摂", towns: "豊中・吹田・茨木・高槻・箕面 など" },
+  { name: "北河内", towns: "守口・門真・寝屋川・枚方・大東 など" },
+  { name: "中河内・南河内", towns: "東大阪・八尾・松原・富田林 など" },
+  { name: "堺・泉州", towns: "堺・和泉・岸和田・泉佐野 など" },
+];
+
+const SHOP_ROWS = [
+  { label: "店舗名", value: ["あなたの鑑定士 関目店"] },
+  { label: "運営会社", value: ["株式会社シラサギ"] },
+  { label: "所在地", value: ["〒536-0007", "大阪市城東区成育5丁目9-11", "HAKU関目駅前1F"] },
+  { label: "営業時間", value: ["10:00〜19:00"] },
+  { label: "定休日", value: ["水曜日"] },
+  { label: "古物商許可", value: ["兵庫県公安委員会", "第631612200032号"] },
+];
+
+// 申込みフォームは置かず、電話と LINE の 2 つに絞る
+function Cta({ compact = false }: { compact?: boolean }) {
+  return phrased(
+    <div className={`sc-cta${compact ? " sc-cta--compact" : ""}`}>
+      <a href={TEL_HREF} className="sc-btn sc-btn--main">
+        <span className="sc-btn__badge">
+          <i className="ri-phone-fill" aria-hidden />
+        </span>
+        <span className="sc-btn__label">
+          <small>通話無料｜10:00〜19:00（水曜定休）</small>
+          電話で出張査定を申し込む
+        </span>
+      </a>
+      <a href={LINE_HREF} target="_blank" rel="noopener noreferrer" className="sc-btn sc-btn--line">
+        <span className="sc-btn__badge">
+          <i className="ri-line-fill" aria-hidden />
+        </span>
+        <span className="sc-btn__label">
+          <small>24時間受付｜写真も送れます</small>
+          LINEで出張査定を相談する
+        </span>
+      </a>
+    </div>
+  );
+}
+
+function marked(line: string) {
+  return line.split("==").map((part, i) => {
+    if (i % 2) return <mark key={i}>{part}</mark>;
+    // 「※」は注記への目印として小さく上付きにする
+    const [head, tail] = part.split("※");
+    if (tail === undefined) return part;
+    return (
+      <span key={i}>
+        {head}
+        <sup>※</sup>
+        {tail}
+      </span>
+    );
+  });
+}
+
+function Heading({ en, children }: { en: string; children: ReactNode }) {
+  return phrased(
+    <header className="sc-heading">
+      <p className="sc-heading__en">{en}</p>
+      <h2>{children}</h2>
+    </header>
+  );
+}
+
+export default function ShucchouPage() {
+  return phrased(
+    <div className="sc">
+      <header className="sc-top">
+        <Image src="/img/logo-red.svg" alt="あなたの鑑定士" width={140} height={28} preload />
+        <span className="sc-top__shop">関目店</span>
+        <a href={TEL_HREF} className="sc-top__tel" aria-label={`電話をかける ${TEL}`}>
+          <i className="ri-phone-fill" aria-hidden />
+          <span>
+            <small>通話無料</small>
+            {TEL}
+          </span>
+        </a>
+      </header>
+
+      <main>
+        {/* ───── 1. ファーストビュー ───── */}
+        <section className="sc-hero">
+          <p className="sc-hero__eyebrow">
+            <i className="ri-map-pin-2-fill" aria-hidden />
+            大阪府全域対応の出張買取
+          </p>
+          <h1 className="sc-hero__title">
+            ご自宅に眠るお品物、
+            <br />
+            まとめて<em>出張査定</em>します。
+          </h1>
+          <p className="sc-hero__sub">
+            金・貴金属から、ブランド品・ゲーム機まで。
+            <strong>持ち込み不要、ご自宅で査定できます。</strong>
+          </p>
+
+          <div className="sc-hero__visual">
+            <div className="sc-hero__staff">
+              <Image src="/img/shucchou/staff-woman.png" alt="笑顔で案内する女性" width={620} height={579} preload sizes="200px" />
+            </div>
+            <p className="sc-hero__visit">
+              <span>
+                鑑定士が
+                <br />
+                <b>ご自宅へ</b>
+                <br />
+                伺います
+              </span>
+            </p>
+            <div className="sc-hero__coins" aria-hidden>
+              <Image src="/img/shucchou/items/coins.webp" alt="" width={360} height={360} sizes="120px" />
+            </div>
+            <div className="sc-hero__item sc-hero__item--watch" aria-hidden>
+              <Image src="/img/shucchou/items/watch.webp" alt="" width={360} height={360} sizes="80px" />
+            </div>
+            <div className="sc-hero__item sc-hero__item--bag" aria-hidden>
+              <Image src="/img/shucchou/items/bag.webp" alt="" width={360} height={360} sizes="80px" />
+            </div>
+          </div>
+
+          <ul className="sc-hero__badges">
+            <li>
+              <i className="ri-checkbox-circle-fill" aria-hidden />
+              査定無料
+            </li>
+            <li>
+              <i className="ri-checkbox-circle-fill" aria-hidden />
+              しつこい営業なし
+            </li>
+            <li className="is-wide">
+              <i className="ri-checkbox-circle-fill" aria-hidden />
+              売るかどうかは査定後に決めてOK
+            </li>
+          </ul>
+
+          <Cta />
+        </section>
+
+        {/* ───── 2. 共感 ───── */}
+        <section className="sc-section sc-section--tint" id="worries">
+          <Heading en="Worries">こんなお悩みありませんか？</Heading>
+          <ul className="sc-worries">
+            {WORRIES.map((worry) => (
+              <li key={worry.text}>
+                <i className={worry.icon} aria-hidden />
+                <span>{worry.text}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="sc-arrow" aria-hidden />
+        </section>
+
+        {/* ───── 3. 解決提案 ───── */}
+        <section className="sc-section sc-solve" id="flow">
+          <header className="sc-heading">
+            <p className="sc-heading__en">Solution</p>
+            <h2>
+              そのお悩み、
+              <br />
+              <em>「出張査定」</em>で解決できます。
+            </h2>
+          </header>
+          <ol className="sc-steps">
+            {STEPS.map((step, i) => (
+              <li key={step.title}>
+                <span className="sc-steps__no">
+                  <small>STEP</small>
+                  {i + 1}
+                </span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </div>
+                <i className={step.icon} aria-hidden />
+              </li>
+            ))}
+          </ol>
+          <div className="sc-relief">
+            <Image src="/img/reason01.jpg" alt="" width={1024} height={1024} sizes="110px" />
+            <ul>
+              <li>査定だけでも大丈夫です。</li>
+              <li>ご相談だけでも歓迎です。</li>
+              <li>ご自宅でゆっくりご判断いただけます。</li>
+            </ul>
+          </div>
+          <Cta compact />
+        </section>
+
+        {/* ───── 4. 正直価格 ───── */}
+        <section className="sc-section sc-honest" id="honest">
+          <header className="sc-heading sc-heading--light">
+            <p className="sc-heading__en">Honest price</p>
+            <h2>
+              広告の金額ではなく、
+              <br />
+              <em>実際の買取価格</em>で
+              <br />
+              比べてください。
+            </h2>
+          </header>
+          <p className="sc-honest__lead">
+            毎週のように入る買取チラシ。
+            <br />
+            同じような品物なのに、金額がバラバラで迷いませんか？
+          </p>
+          <p className="sc-honest__alert">
+            実際に持っていくと、
+            <br />
+            広告と<em>数十万円も違う金額</em>を
+            <br />
+            伝えられた方も…！
+          </p>
+
+          <div className="sc-proof">
+            <p className="sc-proof__item">買取実例：御在位10万円金貨（昭和）1枚</p>
+
+            <figure className="sc-proof__card">
+              <figcaption>
+                <span>新聞折込チラシ</span>
+                掲載価格
+              </figcaption>
+              <div className="sc-proof__slip">
+                <Image
+                  src="/img/shucchou/flyer-wide.jpg"
+                  alt="あなたの鑑定士の新聞折込チラシ。貴金属の欄に、御在位10万円金貨 41万円と掲載"
+                  width={1000}
+                  height={1182}
+                  sizes="(min-width: 1100px) 430px, 92vw"
+                />
+              </div>
+              <p className="sc-proof__price sc-proof__price--center">
+                41<small>万円</small>
+              </p>
+            </figure>
+
+            <p className="sc-proof__equal">
+              <span>＝</span>
+              一致
+            </p>
+
+            <figure className="sc-proof__card">
+              <figcaption>
+                <span>実際の買取伝票</span>
+                売却金額
+              </figcaption>
+              <div className="sc-proof__slip">
+                <Image
+                  src="/img/shucchou/slip-full.jpg"
+                  alt="実際の買取伝票。商品名 拾万円金貨 昭和 コイン、数量1、売却金額410000、合計金額 ¥410000。お客様のご住所・お名前の欄はモザイクで伏せています"
+                  width={1000}
+                  height={1174}
+                  sizes="(min-width: 1100px) 430px, 92vw"
+                />
+              </div>
+              <p className="sc-proof__price sc-proof__price--center">
+                410,000<small>円</small>
+              </p>
+            </figure>
+
+            <div className="sc-proof__stamp">
+              <p>広告掲載価格と実際の買取価格が一致</p>
+              <strong>これが正直価格です</strong>
+            </div>
+          </div>
+
+          <div className="sc-honest__text">
+            <p>
+              あなたの鑑定士は、目を引くためだけの大げさな価格表示ではなく、実際の買取を想定した<b>「正直価格」</b>を大切にしています。
+            </p>
+            <p>相場は日々変動するため、広告価格と当日の査定額が変わることもあります。だからこそ、私たちは査定の根拠を丁寧にご説明します。</p>
+          </div>
+          <p className="sc-honest__note">※伝票の個人情報は伏せています。買取価格は相場やお品物の状態によって変動します。</p>
+        </section>
+
+        {/* ───── 5. 査定できるお品物 ───── */}
+        <section className="sc-section" id="items">
+          <header className="sc-heading">
+            <p className="sc-heading__en">Items</p>
+            <h2>
+              <em>なんでも</em>ご相談ください。
+              <br />
+              幅広く出張査定しています
+            </h2>
+          </header>
+          <p className="sc-items__lead">
+            金・貴金属はもちろん、
+            <br />
+            ブランド品からゲーム機、骨董品まで。
+            <b>お家にあるもの、まとめて拝見します。</b>
+          </p>
+          <ul className="sc-items">
+            {ITEMS.map((item) => (
+              <li key={item.label}>
+                <div>
+                  <Image src={`/img/shucchou/items/${item.img}.webp`} alt="" width={360} height={360} sizes="120px" />
+                </div>
+                <span>{item.label}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="sc-more">
+            <p>ほかにも</p>
+            <ul>
+              {MORE_ITEMS.map((label) => (
+                <li key={label}>{label}</li>
+              ))}
+            </ul>
+          </div>
+          <ul className="sc-anyok">
+            <li>
+              <i className="ri-checkbox-circle-fill" aria-hidden />
+              壊れていてもOK
+            </li>
+            <li>
+              <i className="ri-checkbox-circle-fill" aria-hidden />
+              古くてもOK
+            </li>
+            <li>
+              <i className="ri-checkbox-circle-fill" aria-hidden />
+              使いかけでもOK
+            </li>
+            <li>
+              <i className="ri-checkbox-circle-fill" aria-hidden />
+              1点からOK
+            </li>
+          </ul>
+          <p className="sc-items__estate">
+            <i className="ri-archive-line" aria-hidden />
+            遺品整理・実家整理のお品物もまとめて
+          </p>
+          <p className="sc-items__note">「これも見てもらえる？」というお品物も、お気軽にご相談ください。</p>
+        </section>
+
+        {/* ───── 6. 選ばれる理由 ───── */}
+        <section className="sc-section sc-section--tint" id="reasons">
+          <Heading en="Reasons">
+            あなたの鑑定士の
+            <br />
+            出張査定が選ばれる理由
+          </Heading>
+          <ol className="sc-reasons">
+            {REASONS.map((reason, i) => (
+              <li key={reason.title}>
+                <span className="sc-reasons__icon">
+                  <i className={reason.icon} aria-hidden />
+                </span>
+                <div>
+                  <span className="sc-reasons__no">理由 {i + 1}</span>
+                  <h3>{reason.title}</h3>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* ───── 7. 利用シーン ───── */}
+        <section className="sc-section" id="cases">
+          <Heading en="Cases">こんなご相談が増えています</Heading>
+          <ul className="sc-scenes">
+            {SCENES.map((scene) => (
+              <li key={scene}>
+                <i className="ri-user-smile-line" aria-hidden />
+                <p>「{scene}」</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* ───── 8. お約束 ───── */}
+        <section className="sc-section sc-section--tint" id="promise">
+          <div className="sc-promise">
+            <header className="sc-heading">
+              <p className="sc-heading__en">Our promise</p>
+              <h2>出張査定のお約束</h2>
+            </header>
+            <ul>
+              {PROMISES.map((promise) => (
+                <li key={promise}>
+                  <i className="ri-check-line" aria-hidden />
+                  <span>{promise}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="sc-promise__sign">
+              <Image src="/img/reason04.jpg" alt="" width={1024} height={1024} sizes="90px" />
+              <span>
+                あなたの鑑定士 関目店
+                <br />
+                スタッフ一同
+              </span>
+            </p>
+          </div>
+        </section>
+
+        {/* ───── 9. お客様の声 ───── */}
+        <section className="sc-section" id="voices">
+          <Heading en="Voices">
+            ご相談いただいた
+            <br />
+            お客様の声
+          </Heading>
+          <ul className="sc-voices">
+            {VOICES.map((voice) => (
+              <li key={voice.name}>
+                <div className="sc-voices__head">
+                  <span className={`sc-voices__face sc-voices__face--${voice.tone}`} aria-hidden>
+                    {voice.name}
+                  </span>
+                  <div>
+                    <p className="sc-voices__who">{voice.name} 様</p>
+                    <p className="sc-voices__stars" aria-label={`5段階中${voice.stars}`}>
+                      {[1, 2, 3, 4, 5].map((n) => (
+                        <i key={n} className={`ri-star-fill${n > voice.stars ? " is-off" : ""}`} aria-hidden />
+                      ))}
+                    </p>
+                  </div>
+                  <span className="sc-voices__src">Google の口コミより</span>
+                </div>
+                <p className="sc-voices__text">
+                  {voice.lines.map((line, i) =>
+                    line === "（中略）" ? (
+                      <span key={i} className="sc-voices__skip">
+                        {line}
+                      </span>
+                    ) : (
+                      <span key={i} className={line.startsWith("^") ? "sc-voices__fit" : undefined}>
+                        {marked(line.replace(/^\^/, ""))}
+                      </span>
+                    ),
+                  )}
+                </p>
+                {voice.note && <p className="sc-voices__foot">{voice.note}</p>}
+              </li>
+            ))}
+          </ul>
+          <a href={MAP_URL} target="_blank" rel="noopener noreferrer" className="sc-voices__more">
+            Google の口コミをもっと見る
+            <i className="ri-external-link-line" aria-hidden />
+          </a>
+        </section>
+
+        {/* ───── 10. 問い合わせ ───── */}
+        <section className="sc-contact" id="contact">
+          <header className="sc-heading sc-heading--light">
+            <p className="sc-heading__en">Contact</p>
+            <h2>
+              まずはお気軽に
+              <br />
+              ご相談ください
+            </h2>
+          </header>
+          <p className="sc-contact__lead">
+            出張査定のご相談だけでも歓迎です。
+            <br />
+            売るかどうかは、査定額を見てからお決めください。
+          </p>
+          <div className="sc-contact__panel">
+            <Cta />
+            <a href={TEL_HREF} className="sc-contact__tel">
+              <small>通話無料・お電話でのご相談</small>
+              <span>
+                <i className="ri-phone-fill" aria-hidden />
+                {TEL}
+              </span>
+              <small>受付 10:00〜19:00（水曜定休）</small>
+            </a>
+          </div>
+        </section>
+
+        {/* ───── 11. 対応エリア ───── */}
+        <section className="sc-section" id="area">
+          <Heading en="Area">出張対応エリア</Heading>
+          <div className="sc-area">
+            <p className="sc-area__big">
+              <i className="ri-map-pin-2-fill" aria-hidden />
+              <span>
+                <b>大阪府全域</b>へ
+                <br />
+                出張査定に伺います
+              </span>
+            </p>
+            <svg className="sc-area__map" viewBox="0 0 250 372" role="img" aria-label="大阪府全域のイメージ図">
+              <g className="sc-area__regions">
+                <polygon className="is-a" points="150,10 190,45 215,70 200,105 165,125 130,130 112,120 95,80 110,40" />
+                <polygon className="is-b" points="165,125 200,105 215,70 235,110 230,160 195,160 172,150" />
+                <polygon className="is-c" points="130,130 165,125 172,150 168,185 140,195 125,195 115,170 118,145" />
+                <polygon className="is-a" points="172,150 195,160 230,160 225,200 190,205 168,185" />
+                <polygon className="is-b" points="168,185 190,205 225,200 220,250 215,300 205,320 160,330 150,280 155,230 150,200 140,195" />
+                <polygon className="is-a" points="125,195 140,195 150,200 155,230 150,280 160,330 110,340 60,360 20,350 45,320 75,280 105,240" />
+              </g>
+              <g className="sc-area__label">
+                <text x="155" y="82">北摂</text>
+                <text x="203" y="136">北河内</text>
+                <text x="200" y="186">中河内</text>
+                <text x="187" y="262">南河内</text>
+                <text x="104" y="302">堺・泉州</text>
+                <text x="143" y="181">大阪市</text>
+              </g>
+              <g transform="translate(152 142)">
+                <path className="sc-area__pin" d="M0 15C-6 7.5-8 4-8 0a8 8 0 0 1 16 0c0 4-2 7.5-8 15z" />
+                <circle cx="0" cy="0" r="3" />
+              </g>
+              <g className="sc-area__shop">
+                <line x1="152" y1="142" x2="62" y2="150" />
+                <text x="58" y="146">関目店</text>
+                <text x="58" y="161" className="is-small">（城東区）</text>
+              </g>
+            </svg>
+            <dl className="sc-area__list">
+              {AREAS.map((area) => (
+                <div key={area.name}>
+                  <dt>{area.name}</dt>
+                  <dd>{area.towns}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="sc-area__sub">
+              店舗は関目（大阪市城東区）にあります。
+              <br />
+              詳しくはお問い合わせください。
+            </p>
+          </div>
+        </section>
+      </main>
+
+      {/* ───── 12. 店舗情報・フッター ───── */}
+      <footer className="sc-footer">
+        <Image src="/img/logo-white.svg" alt="あなたの鑑定士" width={190} height={38} />
+        <dl>
+          {SHOP_ROWS.map((row) => (
+            <div key={row.label}>
+              <dt>{row.label}</dt>
+              <dd>
+                {row.value.map((chunk) => (
+                  <span key={chunk}>{chunk}</span>
+                ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <nav aria-label="フッターメニュー">
+          <Link href="/privacy">個人情報保護方針</Link>
+        </nav>
+        <p className="sc-footer__copy">© {new Date().getFullYear()} あなたの鑑定士 All Rights Reserved.</p>
+      </footer>
+
+      {/* PC では左右の余白に、店の紹介と連絡先を固定で出す（スマホでは出さない） */}
+      <aside className="sc-side sc-side--left">
+        <Image src="/img/logo-red.svg" alt="あなたの鑑定士" width={220} height={44} />
+        <p className="sc-side__eyebrow">
+          <i className="ri-map-pin-2-fill" aria-hidden />
+          大阪府全域対応の出張買取
+        </p>
+        <p className="sc-side__copy">
+          ご自宅に眠る
+          <br />
+          お品物、まとめて
+          <br />
+          <em>出張査定</em>します。
+        </p>
+        <ul className="sc-side__checks">
+          <li>
+            <i className="ri-checkbox-circle-fill" aria-hidden />
+            査定無料・出張費無料
+          </li>
+          <li>
+            <i className="ri-checkbox-circle-fill" aria-hidden />
+            しつこい営業なし
+          </li>
+          <li>
+            <i className="ri-checkbox-circle-fill" aria-hidden />
+            売るかどうかは査定後でOK
+          </li>
+        </ul>
+        <nav className="sc-side__nav" aria-label="ページ内メニュー">
+          {NAV.map((item) => (
+            <a key={item.href} href={item.href}>
+              <i className="ri-arrow-right-s-line" aria-hidden />
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </aside>
+
+      <aside className="sc-side sc-side--right">
+        <div className="sc-side__card">
+          <p className="sc-side__label">
+            <i className="ri-phone-fill" aria-hidden />
+            お電話（通話無料）
+          </p>
+          <a href={TEL_HREF} className="sc-side__tel">
+            {TEL}
+          </a>
+          <p className="sc-side__hours">受付 10:00〜19:00（水曜定休）</p>
+
+          <p className="sc-side__label sc-side__label--line">
+            <i className="ri-line-fill" aria-hidden />
+            LINEで気軽に相談
+          </p>
+          <a href={LINE_HREF} target="_blank" rel="noopener noreferrer" className="sc-side__qr">
+            <Image src="/img/shucchou/line-qr.svg" alt="LINE 友だち追加の QR コード" width={290} height={290} unoptimized />
+          </a>
+          <p className="sc-side__hint">スマホのカメラで読み取ると、友だち追加できます</p>
+        </div>
+      </aside>
+
+      {/* いつでも問い合わせに手が届くようにする */}
+      <div className="sc-dock">
+        <a href={TEL_HREF} className="sc-dock__tel">
+          <i className="ri-phone-fill" aria-hidden />
+          <span>
+            <small>通話無料</small>
+            電話で申し込む
+          </span>
+        </a>
+        <a href={LINE_HREF} target="_blank" rel="noopener noreferrer" className="sc-dock__line">
+          <i className="ri-line-fill" aria-hidden />
+          <span>
+            <small>24時間受付</small>
+            LINEで相談
+          </span>
+        </a>
+      </div>
+    </div>
+  );
+}

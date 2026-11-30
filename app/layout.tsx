@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Noto_Sans_JP, Noto_Serif_JP } from "next/font/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
+import ClickTracker from "./_analytics/ClickTracker";
 import "./globals.css";
+
+// GA4 の測定 ID（G-XXXXXXXXXX）。未設定のあいだは計測のコードを一切読み込まない
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 const notoSans = Noto_Sans_JP({
   subsets: ["latin"],
@@ -68,7 +73,9 @@ export default function RootLayout({
       </head>
       <body className="min-h-full scroll-smooth font-sans flex flex-col">
         {children}
+        {GA_ID && <ClickTracker />}
       </body>
+      {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
     </html>
   );
 }
