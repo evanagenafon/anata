@@ -350,7 +350,9 @@ export default function ShucchouPage() {
           <p className="sc-honest__alert">
             実際に持っていくと、
             <br />
-            広告と<em>数十万円も違う金額</em>を
+            広告より<em>数十万円も</em>
+            <strong>低い</strong>
+            <em>金額</em>を
             <br />
             伝えられた方も…！
           </p>

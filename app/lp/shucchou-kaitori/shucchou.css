@@ -580,6 +580,18 @@ html:has(.sc) {
   font-style: normal;
   font-size: 1.12em;
 }
+/* 「低い」：えんじの地では赤い文字が沈むので、白い札に赤い文字で見せる */
+.sc-honest__alert strong {
+  display: inline-block;
+  margin: 0 3px;
+  padding: 0 7px;
+  border-radius: 5px;
+  background: #fff;
+  color: var(--red);
+  font-size: 1.18em;
+  font-weight: 700;
+  line-height: 1.35;
+}
 .sc-proof {
   padding: 18px 14px 20px;
   border-radius: 18px;
