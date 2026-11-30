@@ -491,7 +491,16 @@
 
 /* ---------- 文字組み：最後の行に数文字だけ残る折り返しをなくす ---------- */
 
-/* 短い一文は、各行の長さをそろえ、日本語の文節の切れ目で折る */
+/*
+ * 文節（page.tsx の <Phrases>）の途中では折り返さない。
+ * どのブラウザでも同じ位置で折れる（Safari は word-break: auto-phrase に対応していないため、CSS だけには頼らない）。
+ * 1 つの文節が枠より長いときだけ、その中で折り返す
+ */
+.rp-ph {
+  display: inline-block;
+}
+
+/* 短い一文は、各行の長さをそろえる */
 .rp-root .rn-heading-lead,
 .rp-root .rn-item-title,
 .rp-root .rn-item-text,
@@ -500,21 +509,12 @@
 .rp-root .rn-flow-note,
 .rp-root .rn-faq-q {
   text-wrap: balance;
-  word-break: auto-phrase;
-}
-
-/* スマホの STEP の説明は幅がせまく、行をそろえると「その／場で」のように割れるので、そろえない */
-@media (max-width: 767px) {
-  .rp-root .rn-step-text {
-    text-wrap: pretty;
-  }
 }
 
 /* 長めの文は、行の長さはそのままに、最後の行だけ短くなるのを避ける */
 .rp-root .rn-faq-a,
 .rp-root .rn-review-note {
   text-wrap: pretty;
-  word-break: auto-phrase;
 }
 
 /* いちばん幅のせまいスマホでは「ブランドバッグ・小物」が 1 行に入らず「小物」だけ落ちるので、少し詰める */

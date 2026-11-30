@@ -19,18 +19,19 @@ const NAV = [
   { href: "#shop", label: "店舗情報" },
 ];
 
+// 説明文の「|」は文節の区切り（ここでなら折り返してよい場所）。<Phrases> で表示する
 const ITEMS = [
-  { img: "/img/item-bag.jpg", title: "ブランドバッグ・小物", text: "ルイ・ヴィトン、シャネル、エルメス、グッチ、プラダなど" },
-  { img: "/img/item-watch.jpg", title: "ブランド時計", text: "ロレックス、オメガ、カルティエ、パネライなど" },
-  { img: "/img/item-jewelry.jpg", title: "金・プラチナ・宝石", text: "金製品、プラチナ、ダイヤモンド、真珠、ルビーなど" },
-  { img: "/img/item-wear.jpg", title: "ブランド衣類・着物", text: "シャネル、ヴァレンティノ、着物・振袖・帯など" },
-  { img: "/img/item-other.jpg", title: "その他ブランド品", text: "バカラ、ウェッジウッド、食器・置物、絵画など" },
+  { img: "/img/item-bag.jpg", title: "ブランド|バッグ・小物", text: "ルイ・ヴィトン、|シャネル、|エルメス、|グッチ、|プラダなど" },
+  { img: "/img/item-watch.jpg", title: "ブランド|時計", text: "ロレックス、|オメガ、|カルティエ、|パネライなど" },
+  { img: "/img/item-jewelry.jpg", title: "金・|プラチナ・|宝石", text: "金製品、|プラチナ、|ダイヤモンド、|真珠、|ルビーなど" },
+  { img: "/img/item-wear.jpg", title: "ブランド衣類・|着物", text: "シャネル、|ヴァレンティノ、|着物・|振袖・|帯など" },
+  { img: "/img/item-other.jpg", title: "その他|ブランド品", text: "バカラ、|ウェッジウッド、|食器・|置物、|絵画など" },
 ];
 
 const STEPS = [
-  { Icon: VisitIcon, no: "01", title: "ご来店", text: "お品物をお持ちになり、お気軽にご来店ください。", point: "予約不要", tone: "rn-step--red" },
-  { Icon: AppraiseIcon, no: "02", title: "無料査定", text: "専門の鑑定士が、丁寧に査定いたします。", point: "相談無料", tone: "rn-step--crimson" },
-  { Icon: CashIcon, no: "03", title: "現金でお支払い", text: "査定後、その場で現金にてお支払いします。", point: "査定だけでもOK", tone: "rn-step--pink" },
+  { Icon: VisitIcon, no: "01", title: "ご来店", text: "お品物を|お持ちになり、|お気軽に|ご来店ください。", point: "予約不要", tone: "rn-step--red" },
+  { Icon: AppraiseIcon, no: "02", title: "無料査定", text: "専門の|鑑定士が、|丁寧に|査定いたします。", point: "相談無料", tone: "rn-step--crimson" },
+  { Icon: CashIcon, no: "03", title: "現金でお支払い", text: "査定後、|その場で|現金にて|お支払いします。", point: "査定だけでもOK", tone: "rn-step--pink" },
 ];
 
 // Google の口コミ（一部抜粋）。==〜== は黄色のマーカー、"（中略）" は省略した印
@@ -68,26 +69,26 @@ const REVIEWS = [
 ];
 
 const FAQS = [
-  { q: "予約は必要ですか？", a: "予約なしでもご来店いただけます。※営業時間 10:00〜19:00（水曜定休）" },
+  { q: "予約は|必要ですか？", a: "予約なしでも|ご来店いただけます。|※営業時間 10:00〜19:00|（水曜定休）" },
   {
-    q: "壊れた品物も査定できますか？",
-    a: "はい。状態によって査定額は変わりますが、傷や使用感があるお品物でも査定可能です。まずは一度お持ちください。",
+    q: "壊れた|品物も|査定できますか？",
+    a: "はい。|状態によって|査定額は|変わりますが、|傷や|使用感がある|お品物でも|査定可能です。|まずは|一度|お持ちください。",
   },
   {
-    q: "査定だけでも大丈夫ですか？",
-    a: "はい。査定だけのご来店も歓迎しております。金額を確認してから売るかどうか決めていただけます。",
+    q: "査定だけでも|大丈夫ですか？",
+    a: "はい。|査定だけの|ご来店も|歓迎しております。|金額を|確認してから|売るかどうか|決めていただけます。",
   },
   {
-    q: "査定料や手数料はかかりますか？",
-    a: "いいえ。査定料・手数料はすべて無料です。ご納得いただけなかった場合でも、費用は一切かかりません。",
+    q: "査定料や|手数料は|かかりますか？",
+    a: "いいえ。|査定料・|手数料は|すべて|無料です。|ご納得いただけなかった|場合でも、|費用は|一切|かかりません。",
   },
   {
-    q: "その場で現金を受け取ることはできますか？",
-    a: "はい。査定額にご納得いただけましたら、その場で現金にてお支払いします。ご希望に応じて銀行振込にも対応しております。",
+    q: "その場で|現金を|受け取る|ことは|できますか？",
+    a: "はい。|査定額に|ご納得いただけましたら、|その場で|現金にて|お支払いします。|ご希望に応じて|銀行振込にも|対応しております。",
   },
   {
-    q: "買取の際に必要なものはありますか？",
-    a: "古物営業法の規定により、お買取の際は本人確認書類（運転免許証・マイナンバーカードなど）が必要です。査定のみの場合は不要です。",
+    q: "買取の|際に|必要な|ものは|ありますか？",
+    a: "古物営業法の|規定により、|お買取の際は|本人確認書類|（運転免許証・|マイナンバーカードなど）が|必要です。|査定のみの|場合は|不要です。",
   },
 ];
 
@@ -104,6 +105,23 @@ const MAP_URL = "https://www.google.com/maps?cid=1811997118710577813";
 
 function marked(line: string) {
   return line.split("==").map((part, i) => (i % 2 ? <mark key={i}>{part}</mark> : part));
+}
+
+/**
+ * 「|」で区切った文節ごとにまとめ、文節の途中では折り返さないようにする。
+ * Chrome には word-break: auto-phrase があるが、iPhone の Safari は対応していないため、区切りは文の中に書いておく
+ */
+function Phrases({ text }: { text: string }) {
+  return text.split("|").map((p, i) => (
+    <span key={i} className="rp-ph">
+      {p}
+    </span>
+  ));
+}
+
+/** 区切りの「|」を取りのぞいた文（画像の alt など、文字だけを使うところ用） */
+function plain(text: string) {
+  return text.replaceAll("|", "");
 }
 
 /** 縦書きの見出しを 1 文字ずつに分ける（上から順に現れるようにするため） */
@@ -197,20 +215,28 @@ export default function HomePage() {
           <div className="rn-heading">
             <p className="rn-heading-en rn-heading-en--top">ITEMS</p>
             <h2 className="rn-heading-title">買取品目</h2>
-            <p className="rn-heading-lead">ブランド品から衣類、貴金属、食器まで幅広く査定しております。</p>
+            <p className="rn-heading-lead">
+              <Phrases text="ブランド品から|衣類、|貴金属、|食器まで|幅広く|査定しております。" />
+            </p>
           </div>
           <ul className="rn-items" data-rp>
             {ITEMS.map((it, i) => (
               <li key={it.title} className="rn-item" style={{ "--i": i } as CSSProperties}>
-                <ItemPhoto src={it.img} alt={it.title} />
+                <ItemPhoto src={it.img} alt={plain(it.title)} />
                 <div className="rn-item-body">
-                  <h3 className="rn-item-title">{it.title}</h3>
-                  <p className="rn-item-text">{it.text}</p>
+                  <h3 className="rn-item-title">
+                    <Phrases text={it.title} />
+                  </h3>
+                  <p className="rn-item-text">
+                    <Phrases text={it.text} />
+                  </p>
                 </div>
               </li>
             ))}
           </ul>
-          <p className="rn-items-note">その他のお品物も、お気軽にご相談ください。</p>
+          <p className="rn-items-note">
+            <Phrases text="その他の|お品物も、|お気軽に|ご相談ください。" />
+          </p>
         </div>
       </section>
 
@@ -262,7 +288,9 @@ export default function HomePage() {
           <div className="rn-heading">
             <p className="rn-heading-en rn-heading-en--top">REVIEWS</p>
             <h2 className="rn-heading-title">お客様の声</h2>
-            <p className="rn-heading-lead">Google に寄せられた口コミの一部をご紹介します。</p>
+            <p className="rn-heading-lead">
+              <Phrases text="Google に|寄せられた|口コミの|一部を|ご紹介します。" />
+            </p>
           </div>
           <ul className="rn-reviews">
             {REVIEWS.map((r) => (
@@ -329,7 +357,9 @@ export default function HomePage() {
                 <span className="rn-step-circle">
                   <s.Icon />
                 </span>
-                <p className="rn-step-text">{s.text}</p>
+                <p className="rn-step-text">
+                  <Phrases text={s.text} />
+                </p>
                 <p className="rn-step-point">
                   <i className="ri-checkbox-circle-fill" aria-hidden />
                   {s.point}
@@ -337,7 +367,9 @@ export default function HomePage() {
               </li>
             ))}
           </ol>
-          <p className="rn-flow-note">※お買取りの際は、本人確認書類（運転免許証・マイナンバーカード・パスポートなど）をお持ちください。</p>
+          <p className="rn-flow-note">
+            <Phrases text="※お買取りの際は、|本人確認書類|（運転免許証・|マイナンバーカード・|パスポートなど）を|お持ちください。" />
+          </p>
 
           {/* よくあるご質問 */}
           <div id="faq" className="rn-faq-wrap">
@@ -346,10 +378,14 @@ export default function HomePage() {
               {FAQS.map((f) => (
                 <details key={f.q} className="rn-faq-item">
                   <summary>
-                    <span className="rn-faq-q">{f.q}</span>
+                    <span className="rn-faq-q">
+                      <Phrases text={f.q} />
+                    </span>
                     <i className="ri-add-line rn-faq-plus" aria-hidden />
                   </summary>
-                  <p className="rn-faq-a">{f.a}</p>
+                  <p className="rn-faq-a">
+                    <Phrases text={f.a} />
+                  </p>
                 </details>
               ))}
             </div>
