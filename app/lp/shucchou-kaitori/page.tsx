@@ -93,7 +93,7 @@ const SCENES = [
 ];
 
 const PROMISES = [
-  "査定は無料です",
+  "出張費・査定は無料です",
   "ご納得いただけない場合はお売りいただかなくて大丈夫です",
   "しつこい営業はいたしません",
   "査定内容は丁寧にご説明します",
@@ -354,7 +354,10 @@ export default function ShucchouPage() {
             <strong>低い</strong>
             <em>金額</em>を
             <br />
-            伝えられた方も…！
+            伝えられた方も、いらっしゃるそうです…
+          </p>
+          <p className="sc-honest__bridge">
+            <span>あなたの鑑定士</span>なら！
           </p>
 
           <div className="sc-proof">
@@ -530,9 +533,9 @@ export default function ShucchouPage() {
             <p className="sc-promise__sign">
               <Image src="/img/reason04.jpg" alt="" width={1024} height={1024} sizes="90px" />
               <span>
-                あなたの鑑定士 関目店
+                あなたの鑑定士
                 <br />
-                スタッフ一同
+                関目店スタッフ一同
               </span>
             </p>
           </div>

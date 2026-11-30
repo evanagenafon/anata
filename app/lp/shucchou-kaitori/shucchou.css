@@ -565,7 +565,7 @@ html:has(.sc) {
   line-height: 1.75;
 }
 .sc-honest__alert {
-  margin: 0 0 24px;
+  margin: 0 0 18px;
   padding: 14px 12px;
   border: 1px solid rgba(236, 217, 166, 0.55);
   border-radius: 10px;
@@ -579,6 +579,31 @@ html:has(.sc) {
   color: var(--gold-light);
   font-style: normal;
   font-size: 1.12em;
+}
+/* 他店の話から、当店の実例へつなぐ一言 */
+.sc-honest__bridge {
+  margin: 0 0 30px;
+  position: relative;
+  text-align: center;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 25px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.sc-honest__bridge span {
+  color: var(--gold-light);
+}
+/* 下の実例を指す三角 */
+.sc-honest__bridge::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -20px;
+  transform: translateX(-50%);
+  border: 9px solid transparent;
+  border-top: 11px solid var(--gold-light);
+  border-bottom: 0;
 }
 /* 「低い」：えんじの地では赤い文字が沈むので、白い札に赤い文字で見せる */
 .sc-honest__alert strong {
