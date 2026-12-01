@@ -30,12 +30,12 @@ const NAV = [
 ];
 
 const WORRIES = [
-  { icon: "ri-walk-line", text: "店まで持っていくのが大変" },
-  { icon: "ri-stack-line", text: "量が多くて運べない" },
-  { icon: "ri-home-4-line", text: "実家の片付けでまとめて見てほしい" },
-  { icon: "ri-question-line", text: "売れるかわからないものが多い" },
-  { icon: "ri-emotion-unhappy-line", text: "無理に売らされそうで不安" },
-  { icon: "ri-money-cny-circle-line", text: "まずは金額だけ知りたい" },
+  { icon: "worry-1", text: "店まで持っていくのが大変" },
+  { icon: "worry-2", text: "量が多くて運べない" },
+  { icon: "worry-3", text: "実家の片付けでまとめて見てほしい" },
+  { icon: "worry-4", text: "売れるかわからないものが多い" },
+  { icon: "worry-5", text: "無理に売らされそうで不安" },
+  { icon: "worry-6", text: "まずは金額だけ知りたい" },
 ];
 
 const STEPS = [
@@ -78,18 +78,19 @@ const MORE_ITEMS = [
 ];
 
 const REASONS = [
-  { icon: "ri-home-heart-line", title: "ご自宅まで伺うので、持ち運び不要" },
-  { icon: "ri-chat-smile-2-line", title: "査定だけでもOK。売却の強要はしません" },
-  { icon: "ri-search-eye-line", title: "一点ずつ丁寧に査定し、価格の理由もご説明" },
-  { icon: "ri-stack-line", title: "実家整理や大量査定にも対応" },
-  { icon: "ri-map-pin-2-line", title: "関目に実店舗。大阪全域の相談先として安心" },
+  { icon: "reason-1", title: "ご自宅まで伺うので、持ち運び不要" },
+  { icon: "reason-2", title: "査定だけでもOK。売却の強要はしません" },
+  { icon: "reason-3", title: "一点ずつ丁寧に査定し、価格の理由もご説明" },
+  { icon: "reason-4", title: "実家整理や大量査定にも対応" },
+  { icon: "reason-5", title: "関目に実店舗。大阪全域の相談先として安心" },
 ];
 
+// person はご相談者のイラスト（/img/shucchou/icons/person-N.png）
 const SCENES = [
-  "母のアクセサリーがたくさんあり、店に持ち込めないので来てほしい",
-  "実家整理で出てきた金貨や古銭をまとめて査定してほしい",
-  "足が悪く、店舗まで行くのが大変",
-  "まずは売れるものか知りたい",
+  { person: 1, text: "母のアクセサリーがたくさんあり、店に持ち込めないので来てほしい" },
+  { person: 2, text: "実家整理で出てきた金貨や古銭をまとめて査定してほしい" },
+  { person: 3, text: "足が悪く、店舗まで行くのが大変" },
+  { person: 4, text: "まずは売れるものか知りたい" },
 ];
 
 const PROMISES = [
@@ -286,7 +287,7 @@ export default function ShucchouPage() {
           <ul className="sc-worries">
             {WORRIES.map((worry) => (
               <li key={worry.text}>
-                <i className={worry.icon} aria-hidden />
+                <Image src={`/img/shucchou/icons/${worry.icon}.svg`} alt="" width={100} height={100} />
                 <span>{worry.text}</span>
               </li>
             ))}
@@ -491,7 +492,7 @@ export default function ShucchouPage() {
             {REASONS.map((reason, i) => (
               <li key={reason.title}>
                 <span className="sc-reasons__icon">
-                  <i className={reason.icon} aria-hidden />
+                  <Image src={`/img/shucchou/icons/${reason.icon}.svg`} alt="" width={100} height={100} />
                 </span>
                 <div>
                   <span className="sc-reasons__no">理由 {i + 1}</span>
@@ -507,9 +508,9 @@ export default function ShucchouPage() {
           <Heading en="Cases">こんなご相談が増えています</Heading>
           <ul className="sc-scenes">
             {SCENES.map((scene) => (
-              <li key={scene}>
-                <i className="ri-user-smile-line" aria-hidden />
-                <p>「{scene}」</p>
+              <li key={scene.text}>
+                <Image src={`/img/shucchou/icons/person-${scene.person}.png`} alt="" width={256} height={256} sizes="60px" />
+                <p>「{scene.text}」</p>
               </li>
             ))}
           </ul>

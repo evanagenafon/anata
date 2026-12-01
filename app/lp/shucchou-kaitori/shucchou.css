@@ -427,16 +427,10 @@ html:has(.sc) {
   flex: 1;
   place-items: center;
 }
-.sc-worries i {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: var(--paper-2);
-  color: var(--enji);
-  font-size: 28px;
-  line-height: 1;
+.sc-worries img {
+  width: 84px;
+  height: 84px;
+  margin: -4px 0 -6px;
 }
 .sc-arrow {
   position: absolute;
@@ -880,7 +874,7 @@ html:has(.sc) {
 }
 .sc-reasons li {
   display: grid;
-  grid-template-columns: 60px 1fr;
+  grid-template-columns: 66px 1fr;
   align-items: center;
   gap: 14px;
   padding: 14px;
@@ -893,13 +887,14 @@ html:has(.sc) {
 .sc-reasons__icon {
   display: grid;
   place-items: center;
-  width: 60px;
-  height: 60px;
+  width: 66px;
+  height: 66px;
   border-radius: 50%;
-  background: linear-gradient(160deg, #fbf1d2, #ecd9a6);
-  color: var(--enji);
-  font-size: 30px;
-  line-height: 1;
+  background: linear-gradient(160deg, #fdf6e2, #f1e3bd);
+}
+.sc-reasons__icon img {
+  width: 48px;
+  height: 48px;
 }
 .sc-reasons__no {
   display: block;
@@ -922,20 +917,14 @@ html:has(.sc) {
 }
 .sc-scenes li {
   display: grid;
-  grid-template-columns: 48px 1fr;
+  grid-template-columns: 58px 1fr;
   align-items: center;
   gap: 14px;
 }
-.sc-scenes i {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
+.sc-scenes img {
+  width: 58px;
+  height: 58px;
   border-radius: 50%;
-  background: var(--paper-2);
-  color: var(--enji);
-  font-size: 28px;
-  line-height: 1;
 }
 .sc-scenes p {
   position: relative;
@@ -1590,6 +1579,18 @@ html:has(.sc) {
   .sc {
     --gutter: 16px;
     font-size: 16px;
+  }
+  /* 選ばれる理由：丸を小さくして、見出しの幅を確保する */
+  .sc-reasons li {
+    grid-template-columns: 54px 1fr;
+  }
+  .sc-reasons__icon {
+    width: 54px;
+    height: 54px;
+  }
+  .sc-reasons__icon img {
+    width: 40px;
+    height: 40px;
   }
   /* 口コミの見出し行：丸・星・「Google の口コミより」が1行に収まるよう詰める */
   .sc-voices__head {
