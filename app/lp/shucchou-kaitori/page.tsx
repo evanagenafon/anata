@@ -241,7 +241,7 @@ export default function ShucchouPage() {
 
           <div className="sc-hero__visual">
             <div className="sc-hero__staff">
-              <Image src="/img/shucchou/staff-woman.png" alt="笑顔で案内する女性" width={620} height={579} preload sizes="200px" />
+              <Image src="/img/shucchou/staff-hero.png" alt="笑顔で案内する女性" width={620} height={577} preload sizes="200px" />
             </div>
             <p className="sc-hero__visit">
               <span>
@@ -357,9 +357,12 @@ export default function ShucchouPage() {
             <br />
             伝えられた方も、いらっしゃるそうです…
           </p>
-          <p className="sc-honest__bridge">
-            <span>あなたの鑑定士</span>なら！
-          </p>
+          <div className="sc-honest__bridge">
+            <Image src="/img/shucchou/staff-woman.png" alt="" width={620} height={579} sizes="120px" />
+            <p>
+              <span>あなたの鑑定士</span>なら！
+            </p>
+          </div>
 
           <div className="sc-proof">
             <p className="sc-proof__item">買取実例：御在位10万円金貨（昭和）1枚</p>
@@ -599,11 +602,17 @@ export default function ShucchouPage() {
               ご相談ください
             </h2>
           </header>
-          <p className="sc-contact__lead">
-            出張査定のご相談だけでも歓迎です。
-            <br />
-            売るかどうかは、査定額を見てからお決めください。
-          </p>
+          <div className="sc-contact__guide">
+            <p>
+              <b>
+                ご相談だけでも
+                <br />
+                歓迎です
+              </b>
+              <small>売るかどうかは、査定額を見てからお決めください。</small>
+            </p>
+            <Image src="/img/shucchou/staff-guide.png" alt="" width={560} height={536} sizes="180px" />
+          </div>
           <div className="sc-contact__panel">
             <Cta />
             <a href={TEL_HREF} className="sc-contact__tel">

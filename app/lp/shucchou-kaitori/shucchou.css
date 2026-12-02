@@ -574,14 +574,25 @@ html:has(.sc) {
   font-style: normal;
   font-size: 1.12em;
 }
-/* 他店の話から、当店の実例へつなぐ一言 */
+/* 他店の話から、当店の実例へつなぐ一言。女性は下の白いカードの上に立たせる */
 .sc-honest__bridge {
-  margin: 0 0 30px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+}
+.sc-honest__bridge img {
+  flex: none;
+  width: clamp(88px, 28vw, 112px);
+  height: auto;
+}
+.sc-honest__bridge p {
   position: relative;
-  text-align: center;
+  margin: 0 0 34px;
   font-family: var(--serif);
   font-weight: 700;
-  font-size: 25px;
+  font-size: clamp(18px, 5.6vw, 22px);
   line-height: 1.4;
   white-space: nowrap;
 }
@@ -589,7 +600,7 @@ html:has(.sc) {
   color: var(--gold-light);
 }
 /* 下の実例を指す三角 */
-.sc-honest__bridge::after {
+.sc-honest__bridge p::after {
   content: "";
   position: absolute;
   left: 50%;
@@ -1137,12 +1148,52 @@ html:has(.sc) {
 .sc-contact .sc-heading h2 {
   font-size: 28px;
 }
-.sc-contact__lead {
-  margin: 0 0 22px;
-  text-align: center;
-  text-wrap: balance;
-  font-size: clamp(14px, 4.1vw, 16px);
-  line-height: 1.8;
+/* 案内の女性と吹き出し。女性は下の白いパネルの上に立たせる */
+.sc-contact__guide {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+}
+.sc-contact__guide img {
+  flex: none;
+  width: clamp(140px, 44vw, 176px);
+  height: auto;
+}
+.sc-contact__guide p {
+  position: relative;
+  align-self: center;
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+.sc-contact__guide p::after {
+  content: "";
+  position: absolute;
+  right: -8px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  background: #fff;
+  transform: rotate(45deg);
+}
+.sc-contact__guide b {
+  display: block;
+  color: var(--enji);
+  font-size: clamp(17px, 5vw, 20px);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.sc-contact__guide small {
+  display: block;
+  margin-top: 6px;
+  color: var(--sub);
+  font-size: 12.5px;
+  line-height: 1.55;
 }
 .sc-contact__panel {
   padding: 18px 12px;
@@ -1169,7 +1220,9 @@ html:has(.sc) {
   align-items: center;
   gap: 6px;
   font-weight: 700;
-  font-size: 34px;
+  /* 番号は途中で折らない。せまい画面では文字を縮めて1行に収める */
+  white-space: nowrap;
+  font-size: clamp(27px, 8.6vw, 34px);
   letter-spacing: 0.01em;
   font-variant-numeric: lining-nums;
 }
