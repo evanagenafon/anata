@@ -241,7 +241,7 @@ export default function ShucchouPage() {
 
           <div className="sc-hero__visual">
             <div className="sc-hero__staff">
-              <Image src="/img/shucchou/staff-hero.png" alt="笑顔で案内する女性" width={620} height={577} preload sizes="200px" />
+              <Image src="/img/shucchou/staff-top.png" alt="笑顔で案内する女性" width={620} height={577} preload sizes="200px" />
             </div>
             <p className="sc-hero__visit">
               <span>

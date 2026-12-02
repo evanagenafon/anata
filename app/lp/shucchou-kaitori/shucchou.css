@@ -273,7 +273,8 @@ html:has(.sc) {
 }
 .sc-hero__visit {
   position: absolute;
-  left: 184px;
+  /* 女性が立てた指（写真の右端）と重ならない位置から始める */
+  left: clamp(178px, 50vw, 198px);
   top: 16px;
   margin: 0;
   color: #fff;
@@ -1628,6 +1629,12 @@ html:has(.sc) {
   }
 }
 
+/* 360〜379px 幅：女性を少し小さくして、立てた指と「伺います」の間をあける */
+@media (max-width: 379px) {
+  .sc-hero__staff {
+    width: 170px;
+  }
+}
 @media (max-width: 359px) {
   .sc {
     --gutter: 16px;
@@ -1673,7 +1680,7 @@ html:has(.sc) {
     width: 156px;
   }
   .sc-hero__visit {
-    left: 150px;
+    left: 164px;
     font-size: 14px;
   }
   .sc-hero__visit b {
