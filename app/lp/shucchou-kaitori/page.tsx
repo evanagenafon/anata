@@ -51,7 +51,7 @@ const ITEMS = [
   { img: "kosen", label: "古銭・旧銀貨" },
   { img: "jewelry", label: "宝石・ジュエリー" },
   { img: "watch", label: "時計" },
-  { img: "bag", label: "ブランドバッグ" },
+  { img: "bag-center", label: "ブランドバッグ" },
   { img: "broken", label: "壊れた貴金属" },
   { img: "megane", label: "金縁メガネ" },
   { img: "ticket", label: "商品券・金券" },
@@ -259,7 +259,7 @@ export default function ShucchouPage() {
               <Image src="/img/shucchou/items/watch.webp" alt="" width={360} height={360} sizes="80px" />
             </div>
             <div className="sc-hero__item sc-hero__item--bag" aria-hidden>
-              <Image src="/img/shucchou/items/bag.webp" alt="" width={360} height={360} sizes="80px" />
+              <Image src="/img/shucchou/items/bag-center.webp" alt="" width={360} height={360} sizes="80px" />
             </div>
           </div>
 
