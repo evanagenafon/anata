@@ -39,9 +39,9 @@ const WORRIES = [
 ];
 
 const STEPS = [
-  { icon: "ri-phone-line", title: "電話またはLINEでご相談", text: "ご都合のよい日時を伺います。" },
-  { icon: "ri-search-eye-line", title: "ご自宅へ訪問してその場で査定", text: "一点ずつ、目の前で拝見します。" },
-  { icon: "ri-hand-coin-line", title: "金額に納得した場合のみお買取り", text: "お断りでも費用は0円です。" },
+  { icon: "step-1", title: "電話またはLINEでご相談", text: "ご都合のよい日時を伺います。" },
+  { icon: "step-2", title: "ご自宅へ訪問してその場で査定", text: "一点ずつ、目の前で拝見します。" },
+  { icon: "step-3", title: "金額に納得した場合のみお買取り", text: "お断りでも費用は0円です。" },
 ];
 
 // 写真つきで見せる品目。写真は public/img/shucchou/items/ に正方形で置いてある
@@ -316,7 +316,7 @@ export default function ShucchouPage() {
                   <h3>{step.title}</h3>
                   <p>{step.text}</p>
                 </div>
-                <i className={step.icon} aria-hidden />
+                <Image src={`/img/shucchou/icons/${step.icon}.svg`} alt="" width={100} height={100} />
               </li>
             ))}
           </ol>
@@ -604,11 +604,7 @@ export default function ShucchouPage() {
           </header>
           <div className="sc-contact__guide">
             <p>
-              <b>
-                ご相談だけでも
-                <br />
-                歓迎です
-              </b>
+              <b>ご相談だけでも歓迎です</b>
               <small>売るかどうかは、査定額を見てからお決めください。</small>
             </p>
             <Image src="/img/shucchou/staff-guide.png" alt="" width={560} height={536} sizes="180px" />

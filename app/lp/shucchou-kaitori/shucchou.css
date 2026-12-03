@@ -41,7 +41,7 @@ html:has(.sc) {
   background: #fff;
   color: var(--ink);
   font-family: var(--font-noto-sans-jp), sans-serif;
-  font-size: 17px;
+  font-size: 19px;
   font-feature-settings: "palt";
   line-height: 1.8;
   color-scheme: light;
@@ -107,7 +107,7 @@ html:has(.sc) {
   border: 1px solid var(--enji);
   border-radius: 4px;
   color: var(--enji);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.5;
   white-space: nowrap;
@@ -120,8 +120,9 @@ html:has(.sc) {
   margin-left: auto;
   color: var(--enji);
   font-weight: 700;
-  font-size: 16px;
+  font-size: clamp(15.5px, 4.6vw, 18px);
   line-height: 1.15;
+  white-space: nowrap;
   font-variant-numeric: lining-nums;
 }
 .sc-top__tel i {
@@ -132,11 +133,11 @@ html:has(.sc) {
   border-radius: 50%;
   background: var(--enji);
   color: #fff;
-  font-size: 16px;
+  font-size: 18px;
 }
 .sc-top__tel small {
   display: block;
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 500;
   color: var(--sub);
 }
@@ -157,7 +158,7 @@ html:has(.sc) {
   border-radius: 12px;
   color: #fff;
   font-weight: 700;
-  font-size: clamp(16px, 4.7vw, 20px);
+  font-size: clamp(17px, 5.05vw, 21.5px);
   line-height: 1.3;
   text-align: center;
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
@@ -184,7 +185,7 @@ html:has(.sc) {
   height: 42px;
   border-radius: 50%;
   background: #fff;
-  font-size: 25px;
+  font-size: 27px;
   line-height: 1;
   text-shadow: none;
 }
@@ -200,7 +201,7 @@ html:has(.sc) {
 .sc-btn__label small {
   display: block;
   margin-bottom: 1px;
-  font-size: clamp(11px, 3.1vw, 12.5px);
+  font-size: clamp(13px, 3.6vw, 14.5px);
   font-weight: 500;
   opacity: 0.96;
 }
@@ -224,7 +225,7 @@ html:has(.sc) {
   border-radius: 99px;
   background: var(--enji);
   color: #fff;
-  font-size: 13.5px;
+  font-size: 15.5px;
   font-weight: 700;
   line-height: 1.6;
 }
@@ -233,6 +234,7 @@ html:has(.sc) {
 }
 .sc-hero__title {
   margin: 0;
+  /* 2行に収めるため、見出しは拡大しない */
   font-size: clamp(26px, 7.9vw, 36px);
   line-height: 1.36;
   letter-spacing: 0.01em;
@@ -244,14 +246,14 @@ html:has(.sc) {
 }
 .sc-hero__sub {
   margin: 10px 0 14px;
-  font-size: 15.5px;
+  font-size: 17.5px;
   line-height: 1.65;
   color: var(--sub);
 }
 .sc-hero__sub strong {
   display: block;
   color: var(--ink);
-  font-size: 16.5px;
+  font-size: 18.5px;
 }
 
 .sc-hero__visual {
@@ -280,13 +282,13 @@ html:has(.sc) {
   color: #fff;
   font-family: var(--serif);
   font-weight: 700;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.35;
   white-space: nowrap;
 }
 .sc-hero__visit b {
   color: var(--gold-light);
-  font-size: 30px;
+  font-size: 32.5px;
   line-height: 1.25;
 }
 .sc-hero__coins,
@@ -343,7 +345,7 @@ html:has(.sc) {
   background: #fffdf6;
   color: var(--enji);
   font-weight: 700;
-  font-size: clamp(14px, 4.1vw, 16px);
+  font-size: clamp(16px, 4.61vw, 18px);
   line-height: 1.3;
   white-space: nowrap;
 }
@@ -352,7 +354,7 @@ html:has(.sc) {
 }
 .sc-hero__badges i {
   color: var(--gold);
-  font-size: 20px;
+  font-size: 21.5px;
 }
 
 /* ── セクション共通 ── */
@@ -370,14 +372,14 @@ html:has(.sc) {
 .sc-heading__en {
   margin: 0 0 6px;
   color: var(--gold);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
 }
 .sc-heading h2 {
   margin: 0;
-  font-size: 25px;
+  font-size: 27px;
   line-height: 1.45;
 }
 .sc-heading h2 em {
@@ -420,7 +422,7 @@ html:has(.sc) {
   background: #fff;
   text-align: center;
   font-weight: 700;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.5;
 }
 .sc-worries span {
@@ -457,7 +459,7 @@ html:has(.sc) {
 .sc-steps li {
   position: relative;
   display: grid;
-  grid-template-columns: 58px 1fr 34px;
+  grid-template-columns: 58px 1fr 48px;
   align-items: center;
   gap: 12px;
   padding: 14px 12px;
@@ -486,30 +488,29 @@ html:has(.sc) {
   color: #fff;
   font-family: var(--serif);
   font-weight: 700;
-  font-size: 26px;
+  font-size: 28px;
   line-height: 1;
 }
 .sc-steps__no small {
   font-family: var(--font-noto-sans-jp), sans-serif;
-  font-size: 9px;
+  font-size: 10.5px;
   letter-spacing: 0.1em;
   margin-bottom: 2px;
 }
 .sc-steps h3 {
   margin: 0;
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1.45;
 }
 .sc-steps p {
   margin: 4px 0 0;
   color: var(--sub);
-  font-size: 14.5px;
+  font-size: 16px;
   line-height: 1.5;
 }
-.sc-steps li > i {
-  color: var(--gold);
-  font-size: 32px;
-  line-height: 1;
+.sc-steps li > img {
+  width: 48px;
+  height: 48px;
 }
 .sc-relief {
   display: grid;
@@ -529,7 +530,7 @@ html:has(.sc) {
   position: relative;
   padding-left: 20px;
   font-weight: 700;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.5;
 }
 .sc-relief li + li {
@@ -556,7 +557,7 @@ html:has(.sc) {
 .sc-honest__lead {
   margin: 0 0 16px;
   text-align: center;
-  font-size: 16.5px;
+  font-size: 18.5px;
   line-height: 1.75;
 }
 .sc-honest__alert {
@@ -566,7 +567,7 @@ html:has(.sc) {
   border-radius: 10px;
   background: rgba(0, 0, 0, 0.18);
   text-align: center;
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 700;
   line-height: 1.7;
 }
@@ -593,7 +594,7 @@ html:has(.sc) {
   margin: 0 0 34px;
   font-family: var(--serif);
   font-weight: 700;
-  font-size: clamp(18px, 5.6vw, 22px);
+  font-size: clamp(19.5px, 6.11vw, 24px);
   line-height: 1.4;
   white-space: nowrap;
 }
@@ -636,7 +637,7 @@ html:has(.sc) {
   border-radius: 6px;
   background: var(--paper-2);
   text-align: center;
-  font-size: 14px;
+  font-size: 15.5px;
   font-weight: 700;
 }
 .sc-proof__card {
@@ -652,7 +653,7 @@ html:has(.sc) {
   padding: 6px 12px;
   background: var(--ink);
   color: #fff;
-  font-size: 14px;
+  font-size: 15.5px;
   font-weight: 700;
 }
 .sc-proof__card figcaption span {
@@ -660,7 +661,7 @@ html:has(.sc) {
   border-radius: 4px;
   background: var(--gold-light);
   color: var(--ink);
-  font-size: 13px;
+  font-size: 15px;
 }
 .sc-proof__price {
   margin: 0;
@@ -703,7 +704,7 @@ html:has(.sc) {
   color: var(--enji);
   font-family: var(--serif);
   font-weight: 700;
-  font-size: 24px;
+  font-size: 26px;
   line-height: 1;
 }
 .sc-proof__equal span {
@@ -714,7 +715,7 @@ html:has(.sc) {
   border-radius: 50%;
   background: linear-gradient(160deg, #f6e7b6, #cfa94b);
   color: var(--enji-deep);
-  font-size: 26px;
+  font-size: 28px;
 }
 .sc-proof__stamp {
   margin-top: 16px;
@@ -726,7 +727,7 @@ html:has(.sc) {
 }
 .sc-proof__stamp p {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.5;
 }
@@ -734,7 +735,7 @@ html:has(.sc) {
   display: block;
   margin-top: 2px;
   font-family: var(--serif);
-  font-size: 27px;
+  font-size: 29px;
   line-height: 1.35;
   letter-spacing: 0.02em;
 }
@@ -743,7 +744,7 @@ html:has(.sc) {
 }
 .sc-honest__text p {
   margin: 0 0 14px;
-  font-size: 16.5px;
+  font-size: 18.5px;
   line-height: 1.85;
 }
 .sc-honest__text b {
@@ -753,7 +754,7 @@ html:has(.sc) {
 }
 .sc-honest__note {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 14.5px;
   line-height: 1.6;
   opacity: 0.8;
 }
@@ -762,14 +763,14 @@ html:has(.sc) {
 .sc-items__lead {
   margin: -8px 0 20px;
   text-align: center;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.7;
   color: var(--sub);
 }
 .sc-items__lead b {
   display: block;
   color: var(--ink);
-  font-size: 17px;
+  font-size: 19px;
 }
 .sc-items {
   display: grid;
@@ -778,7 +779,8 @@ html:has(.sc) {
 }
 .sc-items li {
   text-align: center;
-  font-size: clamp(12.5px, 3.5vw, 14px);
+  /* 3列に収まる上限。いちばん長い「宝石・ジュエリー」が1行に入る大きさ */
+  font-size: clamp(11.5px, 3.75vw, 15.5px);
   font-weight: 700;
   line-height: 1.35;
   white-space: nowrap;
@@ -807,7 +809,7 @@ html:has(.sc) {
 .sc-more p {
   margin: 0 0 8px;
   color: var(--gold);
-  font-size: 13.5px;
+  font-size: 15.5px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-align: center;
@@ -824,7 +826,7 @@ html:has(.sc) {
   border-radius: 99px;
   background: #fff;
   border: 1px solid var(--gold-light);
-  font-size: 14.5px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.5;
 }
@@ -845,12 +847,12 @@ html:has(.sc) {
   background: #fff7f7;
   color: var(--red);
   font-weight: 700;
-  font-size: clamp(14.5px, 4.1vw, 16.5px);
+  font-size: clamp(16.5px, 4.6vw, 18.5px);
   line-height: 1.3;
   white-space: nowrap;
 }
 .sc-anyok i {
-  font-size: 20px;
+  font-size: 21.5px;
 }
 .sc-items__estate {
   display: flex;
@@ -864,18 +866,19 @@ html:has(.sc) {
   background: var(--enji);
   color: #fff;
   font-weight: 700;
-  font-size: clamp(14.5px, 4.1vw, 16.5px);
+  font-size: clamp(14.5px, 4.25vw, 17.5px);
   line-height: 1.35;
+  white-space: nowrap;
 }
 .sc-items__estate i {
   color: var(--gold-light);
-  font-size: 24px;
+  font-size: 26px;
   line-height: 1;
 }
 .sc-items__note {
   margin: 16px 0 0;
   text-align: center;
-  font-size: 15.5px;
+  font-size: 17.5px;
   color: var(--sub);
 }
 
@@ -911,14 +914,14 @@ html:has(.sc) {
 .sc-reasons__no {
   display: block;
   color: var(--gold);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1.4;
 }
 .sc-reasons h3 {
   margin: 0;
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1.5;
 }
 
@@ -945,7 +948,7 @@ html:has(.sc) {
   border-radius: 14px;
   background: var(--paper);
   border: 1px solid var(--line);
-  font-size: 16.5px;
+  font-size: 18.5px;
   font-weight: 500;
   line-height: 1.6;
 }
@@ -984,7 +987,7 @@ html:has(.sc) {
   padding: 12px 0;
   border-bottom: 1px dashed var(--line);
   font-weight: 700;
-  font-size: 17px;
+  font-size: 19px;
   line-height: 1.55;
 }
 .sc-promise li i {
@@ -995,7 +998,7 @@ html:has(.sc) {
   border-radius: 50%;
   background: var(--red);
   color: #fff;
-  font-size: 20px;
+  font-size: 21.5px;
   line-height: 1;
 }
 .sc-promise__sign {
@@ -1006,7 +1009,7 @@ html:has(.sc) {
   margin: 14px 0 0;
   font-family: var(--serif);
   font-weight: 700;
-  font-size: 14.5px;
+  font-size: 16px;
   line-height: 1.5;
   text-align: right;
 }
@@ -1042,7 +1045,7 @@ html:has(.sc) {
   border-radius: 50%;
   color: #fff;
   font-weight: 700;
-  font-size: 24px;
+  font-size: 26px;
   line-height: 1;
 }
 .sc-voices__face--a {
@@ -1054,13 +1057,13 @@ html:has(.sc) {
 .sc-voices__who {
   margin: 0;
   font-weight: 700;
-  font-size: 17px;
+  font-size: 19px;
   line-height: 1.4;
 }
 .sc-voices__stars {
   margin: 0;
   color: #f2b100;
-  font-size: 17px;
+  font-size: 19px;
   line-height: 1.2;
 }
 .sc-voices__stars .is-off {
@@ -1073,14 +1076,14 @@ html:has(.sc) {
   border-radius: 99px;
   background: var(--paper-2);
   color: var(--sub);
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 700;
   line-height: 1.6;
   white-space: nowrap;
 }
 .sc-voices__text {
   margin: 14px 0 0;
-  font-size: 16.5px;
+  font-size: 18.5px;
   font-weight: 500;
   line-height: 1.85;
 }
@@ -1106,7 +1109,7 @@ html:has(.sc) {
 .sc-voices__text > .sc-voices__skip {
   margin: 4px 0;
   color: var(--sub);
-  font-size: 13.5px;
+  font-size: 15.5px;
 }
 .sc-voices__text sup {
   margin: 0 1px;
@@ -1119,7 +1122,7 @@ html:has(.sc) {
   padding-top: 10px;
   border-top: 1px dashed var(--line);
   color: var(--sub);
-  font-size: 12.5px;
+  font-size: 14.5px;
   line-height: 1.65;
 }
 .sc-voices__more {
@@ -1132,7 +1135,7 @@ html:has(.sc) {
   border: 1.5px solid var(--ink);
   border-radius: 10px;
   font-weight: 700;
-  font-size: 15.5px;
+  font-size: 17.5px;
 }
 
 /* ── 10. 問い合わせ ── */
@@ -1147,7 +1150,7 @@ html:has(.sc) {
   margin-bottom: 18px;
 }
 .sc-contact .sc-heading h2 {
-  font-size: 28px;
+  font-size: 30px;
 }
 /* 案内の女性と吹き出し。女性は下の白いパネルの上に立たせる */
 .sc-contact__guide {
@@ -1158,14 +1161,16 @@ html:has(.sc) {
 }
 .sc-contact__guide img {
   flex: none;
-  width: clamp(140px, 44vw, 176px);
+  width: clamp(98px, 31vw, 124px);
   height: auto;
 }
 .sc-contact__guide p {
   position: relative;
   align-self: center;
+  flex: 1;
+  min-width: 0;
   margin: 0 0 14px;
-  padding: 12px 14px;
+  padding: 12px;
   border-radius: 14px;
   background: #fff;
   color: var(--ink);
@@ -1185,7 +1190,8 @@ html:has(.sc) {
 .sc-contact__guide b {
   display: block;
   color: var(--enji);
-  font-size: clamp(17px, 5vw, 20px);
+  /* 「ご相談だけでも歓迎です」を1行に収める */
+  font-size: clamp(14px, 4.4vw, 18px);
   line-height: 1.4;
   white-space: nowrap;
 }
@@ -1193,7 +1199,7 @@ html:has(.sc) {
   display: block;
   margin-top: 6px;
   color: var(--sub);
-  font-size: 12.5px;
+  font-size: 14.5px;
   line-height: 1.55;
 }
 .sc-contact__panel {
@@ -1214,7 +1220,7 @@ html:has(.sc) {
 .sc-contact__tel small {
   display: block;
   color: var(--sub);
-  font-size: 13.5px;
+  font-size: 15.5px;
 }
 .sc-contact__tel span {
   display: inline-flex;
@@ -1223,12 +1229,12 @@ html:has(.sc) {
   font-weight: 700;
   /* 番号は途中で折らない。せまい画面では文字を縮めて1行に収める */
   white-space: nowrap;
-  font-size: clamp(27px, 8.6vw, 34px);
+  font-size: clamp(29px, 9.23vw, 36.5px);
   letter-spacing: 0.01em;
   font-variant-numeric: lining-nums;
 }
 .sc-contact__tel i {
-  font-size: 28px;
+  font-size: 30px;
 }
 
 /* ── 11. 対応エリア ── */
@@ -1246,7 +1252,7 @@ html:has(.sc) {
   margin: 0 0 16px;
   font-family: var(--serif);
   font-weight: 700;
-  font-size: 19px;
+  font-size: 21.5px;
   line-height: 1.45;
 }
 .sc-area__big i {
@@ -1258,12 +1264,12 @@ html:has(.sc) {
   border-radius: 50%;
   background: var(--enji);
   color: var(--gold-light);
-  font-size: 30px;
+  font-size: 32.5px;
   line-height: 1;
 }
 .sc-area__big b {
   color: var(--red);
-  font-size: 30px;
+  font-size: 32.5px;
   letter-spacing: 0.02em;
 }
 .sc-area__map {
@@ -1288,7 +1294,7 @@ html:has(.sc) {
 }
 .sc-area__label text {
   fill: #fff;
-  font-size: 12.5px;
+  font-size: 14.5px;
   font-weight: 700;
   text-anchor: middle;
 }
@@ -1304,12 +1310,12 @@ html:has(.sc) {
 }
 .sc-area__shop text {
   fill: var(--enji);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   text-anchor: end;
 }
 .sc-area__shop .is-small {
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 500;
 }
 .sc-area__list {
@@ -1332,17 +1338,17 @@ html:has(.sc) {
 .sc-area__list dt {
   color: var(--enji);
   font-weight: 700;
-  font-size: 15.5px;
+  font-size: 17.5px;
 }
 .sc-area__list dd {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 16px;
   text-wrap: balance;
 }
 .sc-area__sub {
   margin: 14px 0 0;
   color: var(--sub);
-  font-size: 14.5px;
+  font-size: 16px;
   line-height: 1.7;
   text-align: center;
 }
@@ -1352,7 +1358,7 @@ html:has(.sc) {
   padding: 36px var(--gutter) 28px;
   background: #1f1614;
   color: #e9e0d6;
-  font-size: 15px;
+  font-size: 17px;
 }
 .sc-footer > img {
   width: 190px;
@@ -1386,7 +1392,7 @@ html:has(.sc) {
   flex-wrap: wrap;
   gap: 6px 18px;
   margin-top: 20px;
-  font-size: 14px;
+  font-size: 15.5px;
 }
 .sc-footer nav a {
   text-decoration: underline;
@@ -1394,7 +1400,7 @@ html:has(.sc) {
 }
 .sc-footer__copy {
   margin: 20px 0 0;
-  font-size: 12px;
+  font-size: 14px;
   opacity: 0.7;
   text-align: center;
 }
@@ -1426,17 +1432,17 @@ html:has(.sc) {
   border-radius: 10px;
   color: #fff;
   font-weight: 700;
-  font-size: clamp(14.5px, 4.2vw, 17px);
+  font-size: clamp(16px, 4.69vw, 19px);
   line-height: 1.2;
   white-space: nowrap;
 }
 .sc-dock a i {
-  font-size: 24px;
+  font-size: 26px;
   line-height: 1;
 }
 .sc-dock a small {
   display: block;
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 500;
   opacity: 0.95;
 }
@@ -1638,7 +1644,18 @@ html:has(.sc) {
 @media (max-width: 359px) {
   .sc {
     --gutter: 16px;
-    font-size: 16px;
+    font-size: 18px;
+  }
+  /* ボタンの上の小さい説明：ボタンの端に当たらない大きさに抑える */
+  .sc-btn__label small {
+    font-size: 11.5px;
+  }
+  /* お悩み・安心の3点：語の途中で折れない大きさに抑える */
+  .sc-worries li {
+    font-size: 15.5px;
+  }
+  .sc-relief li {
+    font-size: 15.5px;
   }
   /* 選ばれる理由：丸を小さくして、見出しの幅を確保する */
   .sc-reasons li {
@@ -1659,17 +1676,17 @@ html:has(.sc) {
   .sc-voices__face {
     width: 40px;
     height: 40px;
-    font-size: 20px;
+    font-size: 21.5px;
   }
   .sc-voices__who {
-    font-size: 16px;
+    font-size: 18px;
   }
   .sc-voices__stars {
-    font-size: 15px;
+    font-size: 17px;
   }
   .sc-voices__src {
     padding: 2px 7px;
-    font-size: 10.5px;
+    font-size: 12px;
   }
   /* 320px 幅などの小さい画面：上の帯とヒーローの写真を詰める */
   .sc-top__shop,
@@ -1681,10 +1698,10 @@ html:has(.sc) {
   }
   .sc-hero__visit {
     left: 164px;
-    font-size: 14px;
+    font-size: 15.5px;
   }
   .sc-hero__visit b {
-    font-size: 25px;
+    font-size: 27px;
   }
   .sc-hero__item--bag {
     display: none;
