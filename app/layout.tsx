@@ -31,6 +31,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://anata-no-kanteishi.com",
   },
+  // Google サーチコンソールで、サイトの持ち主であることを示す目印（消すと確認が外れる）
+  verification: {
+    google: "_i86gBOLce5d5rKmsuH5jgUGV41xZS09lG0AiOcRyp0",
+  },
   openGraph: {
     title: "あなたの鑑定士｜関目の買取専門店",
     description:
