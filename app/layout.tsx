@@ -5,8 +5,10 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import ClickTracker from "./_analytics/ClickTracker";
 import "./globals.css";
 
-// GA4 の測定 ID（G-XXXXXXXXXX）。未設定のあいだは計測のコードを一切読み込まない
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+// GA4 の測定 ID（秘密の値ではない）。本番でだけ計測し、手元での確認中は数字に混ぜない。
+// 別の ID で試したいときは NEXT_PUBLIC_GA_ID で上書きできる
+const GA_ID =
+  process.env.NEXT_PUBLIC_GA_ID ?? (process.env.NODE_ENV === "production" ? "G-15JQNMB252" : undefined);
 
 const notoSans = Noto_Sans_JP({
   subsets: ["latin"],
