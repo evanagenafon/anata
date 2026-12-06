@@ -36,6 +36,13 @@ const ITEMS = [
   { img: "/img/item-other.jpg", title: "その他|ブランド品", text: "バカラ、|ウェッジウッド、|食器・|置物、|絵画など" },
 ];
 
+// 写真つきの 5 つに加えて、小さく並べる品目。古銭と商品券の写真は、出張査定LP 用の正方形のもの
+const SUB_ITEMS = [
+  { img: "/img/shucchou/items/coin.webp", title: "古銭・|記念金貨", text: "御在位10万円金貨、|記念硬貨、|旧銀貨など" },
+  { img: "/img/shucchou/items/ticket.webp", title: "商品券・|切手", text: "百貨店の|商品券、|金券、|切手など" },
+  { img: "/img/item-toreca.jpg", title: "トレーディング|カード", text: "ポケモンカード、|ワンピースカードなど" },
+];
+
 const STEPS = [
   { Icon: VisitIcon, no: "01", title: "ご来店", text: "お品物を|お持ちになり、|お気軽に|ご来店ください。", point: "予約不要", tone: "rn-step--red" },
   { Icon: AppraiseIcon, no: "02", title: "無料査定", text: "専門の|鑑定士が、|丁寧に|査定いたします。", point: "相談無料", tone: "rn-step--crimson" },
@@ -101,6 +108,18 @@ const FAQS = [
     a: "古物営業法の|規定により、|お買取の際は|本人確認書類|（運転免許証・|マイナンバーカードなど）が|必要です。|査定のみの|場合は|不要です。",
   },
   {
+    q: "刻印の|ない|金や|プラチナも|売れますか？",
+    a: "はい。|刻印が|消えている|ものや、|刻印の|ない|ものも、|素材を|確認した|うえで|お買い取りしています。|お品物に|よっては、|専門の|業者に|確認を|取るため、|お時間を|いただく|ことが|あります。",
+  },
+  {
+    q: "鑑定書や|保証書、|箱が|なくても|売れますか？",
+    a: "はい。|鑑定書・|保証書・|箱が|なくても、|ブランド品・|宝石・|時計を|お買い取りできます。|お手元に|ある|場合は、|査定の|参考に|なりますので、|一緒に|お持ちください。",
+  },
+  {
+    q: "店頭と|出張査定、|どちらを|選べば|よいですか？",
+    a: "1点から|数点で、|すぐに|金額を|知りたい|方は、|予約不要の|店頭が|向いています。|量が|多い、|重くて|運べない、|店まで|行くのが|難しい、|ご実家の|片付けで|まとめて|見てほしい、|という|方は、|出張査定を|ご利用ください。|なお、|お品物を|送っていただく|宅配買取は|行っていません。",
+  },
+  {
     q: "チラシの|価格と、|当日の|査定額が|違う|ことは|ありますか？",
     a: "相場は|日々|変動するため、|チラシの|価格と|当日の|査定額が|変わる|ことは|あります。|当店は、|目を引くためだけの|価格ではなく、|実際の|買取を|想定した|「正直価格」を|掲載し、|査定の|根拠を|丁寧に|ご説明します。",
   },
@@ -138,6 +157,19 @@ function Phrases({ text }: { text: string }) {
   return text.split("|").map((p, i) => (
     <span key={i} className="rp-ph">
       {p}
+    </span>
+  ));
+}
+
+/**
+ * 長い文を、意味の切れ目「/」でまとまりに分ける。タブレット以上の幅では、まとまりの途中では折り返さず、切れ目で改行する。
+ * （文節だけで区切ると、「〜を想定した」のあとのような半端な所で折れてしまうため）
+ * スマホでは切れ目を使わず、文節「|」で折り返す
+ */
+function Clauses({ text }: { text: string }) {
+  return text.split("/").map((c, i) => (
+    <span key={i} className="rn-clause">
+      <Phrases text={c} />
     </span>
   ));
 }
@@ -248,7 +280,7 @@ export default function HomePage() {
             <p className="rn-heading-en rn-heading-en--top">ITEMS</p>
             <h2 className="rn-heading-title">買取品目</h2>
             <p className="rn-heading-lead">
-              <Phrases text="ブランド品から|衣類、|貴金属、|食器まで|幅広く|査定しております。" />
+              <Phrases text="ブランド品から|貴金属、|古銭、|商品券、|トレカまで|幅広く|査定しております。" />
             </p>
           </div>
           <ul className="rn-items" data-rp>
@@ -256,6 +288,23 @@ export default function HomePage() {
               <li key={it.title} className="rn-item" style={{ "--i": i } as CSSProperties}>
                 <ItemPhoto src={it.img} alt={plain(it.title)} />
                 <div className="rn-item-body">
+                  <h3 className="rn-item-title">
+                    <Phrases text={it.title} />
+                  </h3>
+                  <p className="rn-item-text">
+                    <Phrases text={it.text} />
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <ul className="rn-subitems">
+            {SUB_ITEMS.map((it) => (
+              <li key={it.title} className="rn-subitem">
+                <span className="rn-subitem-photo">
+                  <Image src={it.img} alt="" width={360} height={360} sizes="64px" />
+                </span>
+                <div>
                   <h3 className="rn-item-title">
                     <Phrases text={it.title} />
                   </h3>
@@ -361,14 +410,14 @@ export default function HomePage() {
           </div>
           <div className="rn-honest-text">
             <p>
-              <Phrases text="あなたの鑑定士は、|目を引くためだけの|大げさな|価格表示ではなく、|実際の|買取を|想定した|「正直価格」を|大切に|しています。" />
+              <Clauses text="あなたの鑑定士は、|目を引くためだけの|大げさな|価格表示ではなく、/実際の|買取を|想定した|「正直価格」を|大切に|しています。" />
             </p>
             <p>
-              <Phrases text="相場は|日々|変動するため、|広告価格と|当日の|査定額が|変わる|ことも|あります。|だからこそ、|査定の|根拠を|丁寧に|ご説明します。" />
+              <Clauses text="相場は|日々|変動するため、|広告価格と|当日の|査定額が|変わる|ことも|あります。/だからこそ、|査定の|根拠を|丁寧に|ご説明します。" />
             </p>
           </div>
           <p className="rn-honest-note">
-            <Phrases text="※伝票の|個人情報は|伏せています。|買取価格は|相場や|お品物の|状態によって|変動します。" />
+            <Clauses text="※伝票の|個人情報は|伏せています。/買取価格は|相場や|お品物の|状態によって|変動します。" />
           </p>
         </div>
       </section>
@@ -383,7 +432,7 @@ export default function HomePage() {
                 <Phrases text="ご自宅への|出張査定も|承ります。" />
               </h2>
               <p className="rn-visit-text">
-                <Phrases text="大阪府全域へ、|鑑定士が|伺います。|出張費・|査定料は|無料。|量が|多い、|店まで|持って行けない、|実家の|片付けで|まとめて|見てほしい、|という|ときに|ご利用ください。" />
+                <Clauses text="大阪府全域へ、|鑑定士が|伺います。|出張費・|査定料は|無料。/量が|多い、|店まで|持って行けない、/実家の|片付けで|まとめて|見てほしい、|という|ときに|ご利用ください。" />
               </p>
             </div>
             <div className="rn-visit-btns">
