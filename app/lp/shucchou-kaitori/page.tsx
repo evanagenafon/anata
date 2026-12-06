@@ -4,12 +4,30 @@ import Image from "next/image";
 import Link from "next/link";
 import "./shucchou.css";
 import { phrased } from "@/app/_text/phrase";
+import JsonLd from "@/app/_seo/JsonLd";
+import { SHOP_ID, SITE_URL, shopLd } from "@/app/_seo/business";
+
+// 出張査定というサービスの構造化データ。提供するのは関目店、対応エリアは大阪府
+const serviceLd = {
+  "@type": "Service",
+  "@id": `${SITE_URL}/lp/shucchou-kaitori#service`,
+  name: "出張査定・出張買取",
+  serviceType: "出張買取",
+  description:
+    "大阪府全域のご自宅へ鑑定士が伺い、金・貴金属、ブランド品、時計、古銭、骨董品などをまとめて査定します。出張費・査定料は無料で、金額に納得した場合のみ買い取ります。",
+  url: `${SITE_URL}/lp/shucchou-kaitori`,
+  provider: { "@id": SHOP_ID },
+  areaServed: { "@type": "AdministrativeArea", name: "大阪府" },
+  offers: { "@type": "Offer", price: 0, priceCurrency: "JPY", description: "出張費・査定料 無料" },
+};
 
 // 確認用のページなので、公開するまでは検索エンジンに載せない
 export const metadata: Metadata = {
   title: "貴金属・ブランド品・古銭の出張査定｜あなたの鑑定士 関目店",
   description:
     "大阪府全域へ出張買取。金・貴金属からブランド品・時計・ゲーム機・骨董品まで、ご自宅でまとめて査定します。査定無料・しつこい営業なし。",
+  // 正式な URL はこのページ自身（書かないとトップページ扱いになる）
+  alternates: { canonical: "/lp/shucchou-kaitori" },
   robots: { index: false, follow: false },
 };
 
@@ -139,12 +157,24 @@ const VOICES = [
   },
 ];
 
+// 対応エリアは市区町村の名前まで書く（「など」で止めると、自分の町が入っているか分からないため）
 const AREAS = [
-  { name: "大阪市内", towns: "全24区" },
-  { name: "北摂", towns: "豊中・吹田・茨木・高槻・箕面 など" },
-  { name: "北河内", towns: "守口・門真・寝屋川・枚方・大東 など" },
-  { name: "中河内・南河内", towns: "東大阪・八尾・松原・富田林 など" },
-  { name: "堺・泉州", towns: "堺・和泉・岸和田・泉佐野 など" },
+  {
+    name: "大阪市内",
+    towns:
+      "全24区（北区・都島区・福島区・此花区・中央区・西区・港区・大正区・天王寺区・浪速区・西淀川区・淀川区・東淀川区・東成区・生野区・旭区・城東区・鶴見区・阿倍野区・住之江区・住吉区・東住吉区・平野区・西成区）",
+  },
+  { name: "北摂", towns: "豊中市・池田市・吹田市・高槻市・茨木市・箕面市・摂津市・島本町・豊能町・能勢町" },
+  { name: "北河内", towns: "守口市・枚方市・寝屋川市・大東市・門真市・四條畷市・交野市" },
+  {
+    name: "中河内・南河内",
+    towns:
+      "東大阪市・八尾市・柏原市・富田林市・河内長野市・松原市・羽曳野市・藤井寺市・大阪狭山市・太子町・河南町・千早赤阪村",
+  },
+  {
+    name: "堺・泉州",
+    towns: "堺市・岸和田市・泉大津市・貝塚市・泉佐野市・和泉市・高石市・泉南市・阪南市・忠岡町・熊取町・田尻町・岬町",
+  },
 ];
 
 const SHOP_ROWS = [
@@ -210,6 +240,7 @@ function Heading({ en, children }: { en: string; children: ReactNode }) {
 export default function ShucchouPage() {
   return phrased(
     <div className="sc">
+      <JsonLd items={[shopLd, serviceLd]} />
       <header className="sc-top">
         <Image src="/img/logo-red.svg" alt="あなたの鑑定士" width={140} height={28} preload />
         <span className="sc-top__shop">関目店</span>

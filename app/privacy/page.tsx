@@ -8,6 +8,7 @@ import { phrased } from "@/app/_text/phrase";
 export const metadata: Metadata = {
   title: "個人情報保護方針｜あなたの鑑定士 関目店",
   description: "あなたの鑑定士 関目店（株式会社シラサギ）の個人情報保護方針です。",
+  alternates: { canonical: "/privacy" },
   robots: { index: false, follow: false },
 };
 

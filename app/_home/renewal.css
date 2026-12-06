@@ -1309,3 +1309,224 @@
   text-align: center;
   opacity: 0.9;
 }
+
+/* =========================================================
+ * ヒーロー直下の一文（何の店で、どこにあるか）
+ * ======================================================= */
+
+.rn-hero-lead {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding: 0 16px 36px;
+  text-align: center;
+  font-family: var(--font-noto-serif-jp), serif;
+  font-size: clamp(15px, 4.2vw, 20px);
+  font-weight: 700;
+  line-height: 1.7;
+  letter-spacing: 0.1em;
+}
+
+.rn-hero-lead > span:last-child {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-noto-sans-jp), sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--rn-muted);
+}
+
+@media (min-width: 768px) {
+  .rn-hero-lead {
+    padding-bottom: 64px;
+  }
+}
+
+/* =========================================================
+ * 正直価格
+ * ======================================================= */
+
+.rn-section--honest {
+  background: var(--rn-paper);
+}
+
+.rn-honest-item {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.rn-honest-proof {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  margin-top: 16px;
+}
+
+.rn-honest-card {
+  width: 100%;
+  max-width: 400px;
+  margin: 0;
+  border-radius: 8px;
+  background: #fff;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0 18px 40px -24px rgba(80, 10, 30, 0.5);
+}
+
+.rn-honest-card figcaption {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--rn-muted);
+}
+
+.rn-honest-img {
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1px solid #eee4e0;
+}
+
+.rn-honest-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rn-honest-price {
+  margin-top: 10px;
+  font-family: var(--font-noto-serif-jp), serif;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--rn-red);
+}
+
+.rn-honest-price small {
+  margin-left: 2px;
+  font-size: 0.45em;
+}
+
+.rn-honest-equal {
+  font-family: var(--font-noto-serif-jp), serif;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--rn-red);
+}
+
+@media (min-width: 768px) {
+  .rn-honest-proof {
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 20px;
+    max-width: 880px;
+    margin-inline: auto;
+  }
+
+  .rn-honest-card:first-child {
+    justify-self: end;
+  }
+
+  .rn-honest-card:last-child {
+    justify-self: start;
+  }
+}
+
+.rn-honest-text {
+  max-width: 640px;
+  margin: 28px auto 0;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.rn-honest-text p + p {
+  margin-top: 8px;
+}
+
+.rn-honest-note {
+  max-width: 640px;
+  margin: 14px auto 0;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #9a8f84;
+}
+
+/* =========================================================
+ * 出張査定・LINE 相談への入り口
+ * ======================================================= */
+
+.rn-section--visit {
+  background: var(--rn-blush);
+  padding-block: 48px;
+}
+
+.rn-visit {
+  display: grid;
+  gap: 24px;
+  max-width: 880px;
+  margin: 0 auto;
+  border-radius: 8px;
+  background: #fff;
+  padding: 28px 22px;
+  box-shadow: 0 18px 40px -24px rgba(80, 10, 30, 0.5);
+}
+
+.rn-visit-title {
+  font-family: var(--font-noto-serif-jp), serif;
+  font-size: clamp(20px, 3.4vw, 26px);
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+}
+
+.rn-visit-text {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--rn-muted);
+}
+
+.rn-visit-btns {
+  display: grid;
+  gap: 10px;
+}
+
+/* LINE の公式の緑 */
+.rn-btn--line {
+  background: #06c755;
+  box-shadow: 0 10px 20px -10px rgba(6, 140, 60, 0.6);
+}
+
+.rn-btn--line:hover {
+  background: #05a648;
+}
+
+.rn-btn--line i {
+  font-size: 18px;
+}
+
+@media (min-width: 768px) {
+  .rn-visit {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 36px;
+    padding: 36px 40px;
+  }
+
+  .rn-visit-btns {
+    min-width: 240px;
+  }
+}
+
+/* 口コミの内容についての但し書き */
+.rn-review-caution {
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #9a8f84;
+}

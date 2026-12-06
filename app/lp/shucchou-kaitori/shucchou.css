@@ -1404,13 +1404,12 @@ html:has(.sc) {
   background: #fff;
   border: 1px solid var(--line);
 }
+/* 市区町村の名前を全部書くので、地域名を上、町の名前を下に重ねる（横に並べると 1 行が短くなりすぎる） */
 .sc-area__list > div {
   display: grid;
-  grid-template-columns: 7.2em 1fr;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
-  line-height: 1.5;
+  gap: 4px;
+  padding: 12px 14px;
+  line-height: 1.7;
 }
 .sc-area__list > div + div {
   border-top: 1px dashed var(--line);
@@ -1423,7 +1422,6 @@ html:has(.sc) {
 .sc-area__list dd {
   margin: 0;
   font-size: 16px;
-  text-wrap: balance;
 }
 .sc-area__sub {
   margin: 14px 0 0;

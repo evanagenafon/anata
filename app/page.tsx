@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Image from "next/image";
 // トップページの部品とスタイルは app/_home/ にまとめてある（_ ではじまるフォルダは URL にならない）
@@ -12,6 +13,13 @@ import { AppraiseIcon, CashIcon, VisitIcon } from "./_home/components/StepIcons"
 // renewal.css が見た目（色・余白・文字）、plus.css がその上に足す動き
 import "./_home/renewal.css";
 import "./_home/plus.css";
+import JsonLd from "./_seo/JsonLd";
+import { faqLd, shopLd, websiteLd } from "./_seo/business";
+
+// タイトルや説明文は app/layout.tsx のものを使う。ここでは正式な URL だけを足す
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const NAV = [
   { href: "#items", label: "買取品目" },
@@ -35,7 +43,7 @@ const STEPS = [
 ];
 
 // Google の口コミ（一部抜粋）。==〜== は黄色のマーカー、"（中略）" は省略した印
-const REVIEWS = [
+const REVIEWS: { name: string; tone: string; stars: number; lines: string[]; note?: string }[] = [
   {
     name: "S",
     tone: "rn-review-avatar--red",
@@ -65,6 +73,8 @@ const REVIEWS = [
       "思っていたより高い金額を提示していただけて、",
       "結果的にこちらでお願いしてよかったと感じています。",
     ],
+    // 口コミに出てくる「商品券 100%」は常設ではないので、誤解のないよう添える（出張査定LP と同じ文）
+    note: "※ 商品券の100%買取は、過去に行ったイベントです。定期的に行っていますが、時期によっては実施していない場合があります。",
   },
 ];
 
@@ -90,6 +100,14 @@ const FAQS = [
     q: "買取の|際に|必要な|ものは|ありますか？",
     a: "古物営業法の|規定により、|お買取の際は|本人確認書類|（運転免許証・|マイナンバーカードなど）が|必要です。|査定のみの|場合は|不要です。",
   },
+  {
+    q: "チラシの|価格と、|当日の|査定額が|違う|ことは|ありますか？",
+    a: "相場は|日々|変動するため、|チラシの|価格と|当日の|査定額が|変わる|ことは|あります。|当店は、|目を引くためだけの|価格ではなく、|実際の|買取を|想定した|「正直価格」を|掲載し、|査定の|根拠を|丁寧に|ご説明します。",
+  },
+  {
+    q: "出張査定は|していますか？|費用は|かかりますか？",
+    a: "はい。|大阪府全域の|ご自宅へ|鑑定士が|伺います。|出張費・|査定料は|無料で、|金額に|ご納得いただけない|場合は、|お売りいただかなくて|大丈夫です。",
+  },
 ];
 
 // 値は「行」の配列で、行の中は「ここでなら折り返してよい」かたまりの配列。
@@ -99,9 +117,14 @@ const SHOP_ROWS = [
   { icon: "ri-time-line", label: "営業時間", value: [["10:00〜19:00"]] },
   { icon: "ri-calendar-close-line", label: "定休日", value: [["水曜日"]] },
   { icon: "ri-train-line", label: "アクセス", value: [["関目成育駅 徒歩1分／", "関目駅 徒歩1分"]] },
+  { icon: "ri-shield-check-line", label: "古物商許可", value: [["兵庫県公安委員会 ", "第631612200032号"]] },
 ];
 
 const MAP_URL = "https://www.google.com/maps?cid=1811997118710577813";
+// LINE 公式アカウントの友だち追加
+const LINE_URL = "https://lin.ee/S1UuIhV";
+// 出張査定LP（/lp/shucchou-kaitori）と個人情報保護方針（/privacy）には、ここからリンクしない。
+// どちらも運営会社名が載っていて、LINE 広告から来た人だけに見せるページのため（2027年7月までは会社名を公表しない）
 
 function marked(line: string) {
   return line.split("==").map((part, i) => (i % 2 ? <mark key={i}>{part}</mark> : part));
@@ -145,6 +168,8 @@ function Arrow() {
 export default function HomePage() {
   return (
     <main className="rn-root rp-root">
+      {/* 検索エンジン・AI 向けの店舗情報と、よくある質問（画面には出ない） */}
+      <JsonLd items={[shopLd, websiteLd, faqLd(FAQS)]} />
       <Parallax />
       <Enhance />
       <div className="rp-progress" aria-hidden />
@@ -205,6 +230,13 @@ export default function HomePage() {
               </span>
             </h1>
           </div>
+          {/* 何の店で、どこにあるか。検索エンジンや AI がまず読むところなので、言葉ではっきり書く */}
+          <p className="rn-hero-lead">
+            <Phrases text="大阪市城東区・|関目駅 徒歩1分の|買取専門店" />
+            <span>
+              <Phrases text="ブランド品・|時計・|金・貴金属を、|査定無料・|手数料無料で|お買い取りします。" />
+            </span>
+          </p>
         </div>
       </section>
 
@@ -281,6 +313,93 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ===== 正直価格（チラシの価格と、実際の買取伝票） ===== */}
+      <section id="honest" className="rn-section rn-section--honest">
+        <div className="rn-wrap rn-reveal">
+          <div className="rn-heading">
+            <p className="rn-heading-en rn-heading-en--top">HONEST PRICE</p>
+            <h2 className="rn-heading-title">正直価格</h2>
+            <p className="rn-heading-lead">
+              <Phrases text="広告の|金額ではなく、|実際の|買取価格で|比べてください。" />
+            </p>
+          </div>
+          <p className="rn-honest-item">買取実例：御在位10万円金貨（昭和）1枚</p>
+          <div className="rn-honest-proof" data-rp>
+            <figure className="rn-honest-card">
+              <figcaption>新聞折込チラシの掲載価格</figcaption>
+              <div className="rn-honest-img">
+                <Image
+                  src="/img/shucchou/flyer-wide.jpg"
+                  alt="あなたの鑑定士の新聞折込チラシ。貴金属の欄に、御在位10万円金貨 41万円と掲載"
+                  width={1000}
+                  height={1182}
+                  sizes="(min-width: 768px) 380px, 88vw"
+                />
+              </div>
+              <p className="rn-honest-price">
+                41<small>万円</small>
+              </p>
+            </figure>
+            <p className="rn-honest-equal" aria-label="一致">
+              ＝
+            </p>
+            <figure className="rn-honest-card">
+              <figcaption>実際の買取伝票の売却金額</figcaption>
+              <div className="rn-honest-img">
+                <Image
+                  src="/img/shucchou/slip-full.jpg"
+                  alt="実際の買取伝票。商品名 拾万円金貨 昭和 コイン、数量1、売却金額410000、合計金額 ¥410000。お客様のご住所・お名前の欄はモザイクで伏せています"
+                  width={1000}
+                  height={1174}
+                  sizes="(min-width: 768px) 380px, 88vw"
+                />
+              </div>
+              <p className="rn-honest-price">
+                410,000<small>円</small>
+              </p>
+            </figure>
+          </div>
+          <div className="rn-honest-text">
+            <p>
+              <Phrases text="あなたの鑑定士は、|目を引くためだけの|大げさな|価格表示ではなく、|実際の|買取を|想定した|「正直価格」を|大切に|しています。" />
+            </p>
+            <p>
+              <Phrases text="相場は|日々|変動するため、|広告価格と|当日の|査定額が|変わる|ことも|あります。|だからこそ、|査定の|根拠を|丁寧に|ご説明します。" />
+            </p>
+          </div>
+          <p className="rn-honest-note">
+            <Phrases text="※伝票の|個人情報は|伏せています。|買取価格は|相場や|お品物の|状態によって|変動します。" />
+          </p>
+        </div>
+      </section>
+
+      {/* ===== 出張査定・LINE 相談への入り口 ===== */}
+      <section id="visit" className="rn-section rn-section--visit">
+        <div className="rn-wrap rn-reveal">
+          <div className="rn-visit">
+            <div>
+              <p className="rn-heading-en rn-heading-en--top">HOME VISIT</p>
+              <h2 className="rn-visit-title">
+                <Phrases text="ご自宅への|出張査定も|承ります。" />
+              </h2>
+              <p className="rn-visit-text">
+                <Phrases text="大阪府全域へ、|鑑定士が|伺います。|出張費・|査定料は|無料。|量が|多い、|店まで|持って行けない、|実家の|片付けで|まとめて|見てほしい、|という|ときに|ご利用ください。" />
+              </p>
+            </div>
+            <div className="rn-visit-btns">
+              <a href="tel:0120921464" className="rn-btn">
+                <i className="ri-phone-fill" aria-hidden />
+                電話で相談する
+              </a>
+              <a href={LINE_URL} target="_blank" rel="noopener noreferrer" className="rn-btn rn-btn--line">
+                <i className="ri-line-fill" aria-hidden />
+                LINEで相談する
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ===== お客様の声（Google の口コミ） ===== */}
       <section id="reviews" className="rn-section rn-section--reviews">
         <Decos seed={7} tone="white" small={6} />
@@ -329,6 +448,7 @@ export default function HomePage() {
                   <span>※ 一部抜粋しています。</span>
                   <span>お名前はイニシャルで表記しています。</span>
                 </p>
+                {r.note && <p className="rn-review-caution">{r.note}</p>}
               </li>
             ))}
           </ul>
