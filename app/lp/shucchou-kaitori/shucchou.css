@@ -163,6 +163,56 @@ html:has(.sc) {
   text-align: center;
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
 }
+/* ボタンの上を光が斜めに走る（キラーン）。3.2秒に1回、右へ抜ける */
+.sc-btn,
+.sc-dock a {
+  position: relative;
+  overflow: hidden;
+}
+.sc-btn::after,
+.sc-dock a::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: 0;
+  width: 34%;
+  height: 140%;
+  background: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-160%) skewX(-18deg);
+  animation: sc-shine 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+/* 電話とLINEが同時に光らないよう、少しずらす */
+.sc-btn--line::after,
+.sc-dock__line::after {
+  animation-delay: 0.4s;
+}
+/* 下の固定ボタンは常に見えているので、間隔を長くして控えめに */
+.sc-dock a::after {
+  animation-duration: 5.2s;
+}
+@keyframes sc-shine {
+  0%,
+  62% {
+    transform: translateX(-160%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(420%) skewX(-18deg);
+  }
+}
+/* 動きを減らす設定にしている人には、光を出さない */
+@media (prefers-reduced-motion: reduce) {
+  .sc-btn::after,
+  .sc-dock a::after {
+    animation: none;
+    display: none;
+  }
+}
 .sc-btn--main {
   background: linear-gradient(180deg, #d81b3a 0%, #b40d28 100%);
   border: 2px solid var(--gold-light);
@@ -724,6 +774,36 @@ html:has(.sc) {
   border-radius: 10px;
   text-align: center;
   color: var(--red);
+}
+/* 判子を「ポン」と押すように弾み、赤い輪が外へ広がる。3.6秒に1回 */
+.sc-proof__stamp {
+  animation: sc-stamp 3.6s ease-out infinite;
+}
+@keyframes sc-stamp {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(196, 18, 47, 0.45);
+  }
+  6% {
+    transform: scale(1.06);
+  }
+  12% {
+    transform: scale(0.985);
+    box-shadow: 0 0 0 0 rgba(196, 18, 47, 0.45);
+  }
+  18% {
+    transform: scale(1);
+  }
+  45%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 16px rgba(196, 18, 47, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-proof__stamp {
+    animation: none;
+  }
 }
 .sc-proof__stamp p {
   margin: 0;
