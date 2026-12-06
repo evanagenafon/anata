@@ -14,6 +14,12 @@ const LINE_URL = "https://lin.ee/S1UuIhV";
 // それまでは、トップページなど誰でも見られる所には、構造化データにも画面にも会社名を書かないこと。
 // （出張査定LP と個人情報保護方針は LINE 広告から来た人だけが見るページなので、載せてよい）解禁後に Organization を足す
 
+/**
+ * SNS や LINE で共有されたときに出る画像（1200 x 630）。
+ * ページで openGraph を書くと layout.tsx の openGraph は丸ごと置きかわるので、そのときもこれを入れる
+ */
+export const OG_IMAGE = { url: "/img/ogp.jpg", width: 1200, height: 630, alt: "あなたの鑑定士 関目店" };
+
 /** 店舗 */
 export const shopLd = {
   "@type": "Store",

@@ -28,19 +28,45 @@ const NAV = [
 ];
 
 // 説明文の「|」は文節の区切り（ここでなら折り返してよい場所）。<Phrases> で表示する
+// alt は写真に写っているもの（ブランド名は、ロゴや箱で見て分かるものだけ）
 const ITEMS = [
-  { img: "/img/item-bag.jpg", title: "ブランド|バッグ・小物", text: "ルイ・ヴィトン、|シャネル、|エルメス、|グッチ、|プラダなど" },
-  { img: "/img/item-watch.jpg", title: "ブランド|時計", text: "ロレックス、|オメガ、|カルティエ、|パネライなど" },
-  { img: "/img/item-jewelry.jpg", title: "金・|プラチナ・|宝石", text: "金製品、|プラチナ、|ダイヤモンド、|真珠、|ルビーなど" },
-  { img: "/img/item-wear.jpg", title: "ブランド衣類・|着物", text: "シャネル、|ヴァレンティノ、|着物・|振袖・|帯など" },
-  { img: "/img/item-other.jpg", title: "その他|ブランド品", text: "バカラ、|ウェッジウッド、|食器・|置物、|絵画など" },
+  {
+    img: "/img/item-bag.jpg",
+    alt: "ルイ・ヴィトンのバッグ、革の財布、シャネルのイヤリング",
+    title: "ブランド|バッグ・小物",
+    text: "ルイ・ヴィトン、|シャネル、|エルメス、|グッチ、|プラダなど",
+  },
+  { img: "/img/item-watch.jpg", alt: "ロレックスとカルティエの腕時計", title: "ブランド|時計", text: "ロレックス、|オメガ、|カルティエ、|パネライなど" },
+  {
+    img: "/img/item-jewelry.jpg",
+    alt: "金のネックレスと指輪、ダイヤモンドの指輪",
+    title: "金・|プラチナ・|宝石",
+    text: "金製品、|プラチナ、|ダイヤモンド、|真珠、|ルビーなど",
+  },
+  {
+    img: "/img/item-wear.jpg",
+    alt: "シャネルのツイードジャケットとエスパドリーユ",
+    title: "ブランド衣類・|着物",
+    text: "シャネル、|ヴァレンティノ、|着物・|振袖・|帯など",
+  },
+  {
+    img: "/img/item-other.jpg",
+    alt: "ウェッジウッドのティーセットと、バカラのグラス",
+    title: "その他|ブランド品",
+    text: "バカラ、|ウェッジウッド、|食器・|置物、|絵画など",
+  },
 ];
 
 // 写真つきの 5 つに加えて、小さく並べる品目。古銭と商品券の写真は、出張査定LP 用の正方形のもの
 const SUB_ITEMS = [
-  { img: "/img/shucchou/items/coin.webp", title: "古銭・|記念金貨", text: "御在位10万円金貨、|記念硬貨、|旧銀貨など" },
-  { img: "/img/shucchou/items/ticket.webp", title: "商品券・|切手", text: "百貨店の|商品券、|金券、|切手など" },
-  { img: "/img/item-toreca.jpg", title: "トレーディング|カード", text: "ポケモンカード、|ワンピースカードなど" },
+  { img: "/img/shucchou/items/coin.webp", alt: "記念金貨", title: "古銭・|記念金貨", text: "御在位10万円金貨、|記念硬貨、|旧銀貨など" },
+  {
+    img: "/img/shucchou/items/ticket.webp",
+    alt: "全国百貨店共通商品券",
+    title: "商品券・|切手",
+    text: "百貨店の|商品券、|金券、|切手など",
+  },
+  { img: "/img/item-toreca.jpg", alt: "ポケモンカードゲームのパック", title: "トレーディング|カード", text: "ポケモンカード、|ワンピースカードなど" },
 ];
 
 const STEPS = [
@@ -174,11 +200,6 @@ function Clauses({ text }: { text: string }) {
   ));
 }
 
-/** 区切りの「|」を取りのぞいた文（画像の alt など、文字だけを使うところ用） */
-function plain(text: string) {
-  return text.replaceAll("|", "");
-}
-
 /** 縦書きの見出しを 1 文字ずつに分ける（上から順に現れるようにするため） */
 function Chars({ text, offset = 0 }: { text: string; offset?: number }) {
   return (
@@ -286,7 +307,7 @@ export default function HomePage() {
           <ul className="rn-items" data-rp>
             {ITEMS.map((it, i) => (
               <li key={it.title} className="rn-item" style={{ "--i": i } as CSSProperties}>
-                <ItemPhoto src={it.img} alt={plain(it.title)} />
+                <ItemPhoto src={it.img} alt={it.alt} />
                 <div className="rn-item-body">
                   <h3 className="rn-item-title">
                     <Phrases text={it.title} />
@@ -302,7 +323,7 @@ export default function HomePage() {
             {SUB_ITEMS.map((it) => (
               <li key={it.title} className="rn-subitem">
                 <span className="rn-subitem-photo">
-                  <Image src={it.img} alt="" width={360} height={360} sizes="64px" />
+                  <Image src={it.img} alt={it.alt} width={360} height={360} sizes="64px" />
                 </span>
                 <div>
                   <h3 className="rn-item-title">
@@ -349,13 +370,13 @@ export default function HomePage() {
                 />
               </svg>
               <div className="rn-concept-bag rn-concept-bag--back">
-                <Image src="/img/renewal/bag-chanel-matelasse.png" alt="" fill sizes="(max-width: 768px) 45vw, 250px" className="object-contain" />
+                <Image src="/img/renewal/bag-chanel-matelasse.png" alt="シャネルのマトラッセ" fill sizes="(max-width: 768px) 45vw, 250px" className="object-contain" />
               </div>
               <div className="rn-concept-bag rn-concept-bag--right">
-                <Image src="/img/renewal/bag-alma-bb.png" alt="" fill sizes="(max-width: 768px) 30vw, 170px" className="object-contain" />
+                <Image src="/img/renewal/bag-alma-bb.png" alt="ルイ・ヴィトンのアルマBB" fill sizes="(max-width: 768px) 30vw, 170px" className="object-contain" />
               </div>
               <div className="rn-concept-bag rn-concept-bag--left">
-                <Image src="/img/renewal/bag-mini-kelly2.png" alt="" fill sizes="(max-width: 768px) 35vw, 190px" className="object-contain" />
+                <Image src="/img/renewal/bag-mini-kelly2.png" alt="エルメスのミニケリー" fill sizes="(max-width: 768px) 35vw, 190px" className="object-contain" />
               </div>
             </div>
           </div>

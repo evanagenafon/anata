@@ -5,7 +5,7 @@ import Link from "next/link";
 import "./shucchou.css";
 import { phrased } from "@/app/_text/phrase";
 import JsonLd from "@/app/_seo/JsonLd";
-import { SHOP_ID, SITE_URL, shopLd } from "@/app/_seo/business";
+import { OG_IMAGE, SHOP_ID, SITE_URL, shopLd } from "@/app/_seo/business";
 
 // 出張査定というサービスの構造化データ。提供するのは関目店、対応エリアは大阪府
 const serviceLd = {
@@ -21,14 +21,33 @@ const serviceLd = {
   offers: { "@type": "Offer", price: 0, priceCurrency: "JPY", description: "出張費・査定料 無料" },
 };
 
+const TITLE = "貴金属・ブランド品・古銭の出張査定｜あなたの鑑定士 関目店";
+const DESCRIPTION =
+  "大阪府全域へ出張買取。金・貴金属からブランド品・時計・ゲーム機・骨董品まで、ご自宅でまとめて査定します。査定無料・しつこい営業なし。";
+
 // 確認用のページなので、公開するまでは検索エンジンに載せない
 export const metadata: Metadata = {
-  title: "貴金属・ブランド品・古銭の出張査定｜あなたの鑑定士 関目店",
-  description:
-    "大阪府全域へ出張買取。金・貴金属からブランド品・時計・ゲーム機・骨董品まで、ご自宅でまとめて査定します。査定無料・しつこい営業なし。",
+  title: TITLE,
+  description: DESCRIPTION,
   // 正式な URL はこのページ自身（書かないとトップページ扱いになる）
   alternates: { canonical: "/lp/shucchou-kaitori" },
   robots: { index: false, follow: false },
+  // LINE などで共有されたときの見出し。書かないとトップページの見出しと URL が出る
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "/lp/shucchou-kaitori",
+    siteName: "あなたの鑑定士",
+    locale: "ja_JP",
+    type: "website",
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [OG_IMAGE.url],
+  },
 };
 
 const TEL = "0120-921-464";

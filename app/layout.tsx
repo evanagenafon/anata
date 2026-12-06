@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Noto_Sans_JP, Noto_Serif_JP } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import ClickTracker from "./_analytics/ClickTracker";
+import { OG_IMAGE } from "./_seo/business";
 import "./globals.css";
 
 // GA4 の測定 ID（秘密の値ではない）。本番でだけ計測し、手元での確認中は数字に混ぜない。
@@ -44,21 +45,14 @@ export const metadata: Metadata = {
     siteName: "あなたの鑑定士",
     locale: "ja_JP",
     type: "website",
-    images: [
-      {
-        url: "/img/ogp.jpg",
-        width: 1200,
-        height: 630,
-        alt: "あなたの鑑定士 関目店",
-      },
-    ],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "あなたの鑑定士｜関目の買取専門店",
     description:
       "大阪市城東区成育の買取専門店「あなたの鑑定士 関目店」。ヴィトン・シャネル・エルメス・ロレックスを中心に、査定無料・相談無料・手数料0円で丁寧にご案内します。",
-    images: ["/img/ogp.jpg"],
+    images: [OG_IMAGE.url],
   },
 };
 
