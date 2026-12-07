@@ -82,7 +82,8 @@ html:has(.sc) {
   max-width: 100%;
 }
 .sc-scenes p,
-.sc-honest__lead {
+.sc-honest__lead,
+.sc-steps h3 {
   text-wrap: wrap;
 }
 .sc h1,
@@ -516,7 +517,8 @@ html:has(.sc) {
 .sc-steps li {
   position: relative;
   display: grid;
-  grid-template-columns: 58px 1fr 48px;
+  /* アイコンは右上に重ね、説明文はカードの右端まで使って1行に収める */
+  grid-template-columns: 58px 1fr;
   align-items: center;
   gap: 12px;
   padding: 14px 12px;
@@ -556,18 +558,22 @@ html:has(.sc) {
 }
 .sc-steps h3 {
   margin: 0;
+  padding-right: 50px;
   font-size: 20px;
   line-height: 1.45;
 }
 .sc-steps p {
   margin: 4px 0 0;
   color: var(--sub);
-  font-size: 16px;
+  font-size: clamp(14px, 4.1vw, 16px);
   line-height: 1.5;
 }
 .sc-steps li > img {
-  width: 48px;
-  height: 48px;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
 }
 .sc-relief {
   display: grid;

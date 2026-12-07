@@ -81,9 +81,9 @@ const WORRIES = [
 ];
 
 const STEPS = [
-  { icon: "step-1", title: "電話またはLINEでご相談", text: "ご都合のよい日時を伺います。" },
-  { icon: "step-2", title: "ご自宅へ訪問してその場で査定", text: "一点ずつ、目の前で拝見します。" },
-  { icon: "step-3", title: "金額に納得した場合のみお買取り", text: "お断りでも費用は0円です。" },
+  { icon: "step-1", title: "電話または|LINEでご相談", text: "ご都合のよい日時を伺います。" },
+  { icon: "step-2", title: "ご自宅へ訪問して|その場で査定", text: "一点ずつ、目の前で拝見します。" },
+  { icon: "step-3", title: "金額に納得した|場合のみお買取り", text: "お断りでも費用は0円です。" },
 ];
 
 // 写真つきで見せる品目。写真は public/img/shucchou/items/ に正方形で置いてある
@@ -378,7 +378,7 @@ export default function ShucchouPage() {
                   {i + 1}
                 </span>
                 <div>
-                  <h3>{step.title}</h3>
+                  <h3>{chunks(step.title)}</h3>
                   <p>{step.text}</p>
                 </div>
                 <Image src={`/img/shucchou/icons/${step.icon}.svg`} alt="" width={100} height={100} />
