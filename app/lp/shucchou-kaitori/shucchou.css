@@ -70,13 +70,20 @@ html:has(.sc) {
 .sc h2,
 .sc h3,
 .sc-worries span,
-.sc-scenes p,
 .sc-promise li span,
 .sc-relief li,
 .sc-steps p,
-.sc-honest__lead,
 .sc-items__note {
   text-wrap: balance;
+}
+/* 「|」で区切ったまとまり（page.tsx の chunks）。改行はまとまりの切れ目で起こる */
+.sc-chunk {
+  display: inline-block;
+  max-width: 100%;
+}
+.sc-scenes p,
+.sc-honest__lead {
+  text-wrap: wrap;
 }
 .sc h1,
 .sc h2,
@@ -1010,25 +1017,26 @@ html:has(.sc) {
   display: grid;
   gap: 14px;
 }
+/* 吹き出しの幅を取るため、顔は小さめ・すき間は詰め気味 */
 .sc-scenes li {
   display: grid;
-  grid-template-columns: 58px 1fr;
+  grid-template-columns: 48px 1fr;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
 }
 .sc-scenes img {
-  width: 58px;
-  height: 58px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
 }
 .sc-scenes p {
   position: relative;
   margin: 0;
-  padding: 12px 14px;
+  padding: 12px 12px 12px 14px;
   border-radius: 14px;
   background: var(--paper);
   border: 1px solid var(--line);
-  font-size: 18.5px;
+  font-size: clamp(16px, 4.5vw, 17.5px);
   font-weight: 500;
   line-height: 1.6;
 }
@@ -1494,7 +1502,9 @@ html:has(.sc) {
   gap: 8px;
   width: 100%;
   max-width: 480px;
-  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  /* iPhone の角丸とホームバーにかからないよう、画面の安全な範囲の内側に置く */
+  padding: 8px max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom))
+    max(10px, env(safe-area-inset-left));
   background: rgba(255, 255, 255, 0.96);
   border-top: 1px solid var(--line);
   box-shadow: 0 -6px 18px rgba(60, 30, 10, 0.12);

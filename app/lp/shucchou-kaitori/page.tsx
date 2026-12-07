@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -26,6 +26,11 @@ const DESCRIPTION =
   "大阪府全域へ出張買取。金・貴金属からブランド品・時計・ゲーム機・骨董品まで、ご自宅でまとめて査定します。査定無料・しつこい営業なし。";
 
 // 確認用のページなので、公開するまでは検索エンジンに載せない
+// iPhone の画面の角丸やホームバーの下まで描き、下の固定ボタンは安全な範囲に収める
+export const viewport: Viewport = {
+  viewportFit: "cover",
+};
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -124,9 +129,10 @@ const REASONS = [
 
 // person はご相談者のイラスト（/img/shucchou/icons/person-N.png）
 const SCENES = [
-  { person: 1, text: "母のアクセサリーがたくさんあり、店に持ち込めないので来てほしい" },
-  { person: 2, text: "実家整理で出てきた金貨や古銭をまとめて査定してほしい" },
-  { person: 3, text: "足が悪く、店舗まで行くのが大変" },
+  // 「|」は行を変えたい位置。入りきらないときはそこで改行する
+  { person: 1, text: "母のアクセサリーがたくさんあり、|店に持ち込めないので来てほしい" },
+  { person: 2, text: "実家整理で出てきた金貨や|古銭をまとめて査定してほしい" },
+  { person: 3, text: "足が悪く、|店舗まで行くのが大変" },
   { person: 4, text: "まずは売れるものか知りたい" },
 ];
 
@@ -229,6 +235,15 @@ function Cta({ compact = false }: { compact?: boolean }) {
       </a>
     </div>
   );
+}
+
+// 「|」で区切ったまとまりを、その中では折り返さない単位にする（入りきらない場合だけ中で折れる）
+function chunks(text: string) {
+  return text.split("|").map((part, i) => (
+    <span key={i} className="sc-chunk">
+      {part}
+    </span>
+  ));
 }
 
 function marked(line: string) {
@@ -396,7 +411,7 @@ export default function ShucchouPage() {
           <p className="sc-honest__lead">
             毎週のように入る買取チラシ。
             <br />
-            同じような品物なのに、金額がバラバラで迷いませんか？
+            {chunks("同じような品物なのに、|金額がバラバラで迷いませんか？")}
           </p>
           <p className="sc-honest__alert">
             実際に持っていくと、
@@ -563,7 +578,7 @@ export default function ShucchouPage() {
             {SCENES.map((scene) => (
               <li key={scene.text}>
                 <Image src={`/img/shucchou/icons/person-${scene.person}.png`} alt="" width={256} height={256} sizes="60px" />
-                <p>「{scene.text}」</p>
+                <p>{chunks(`「${scene.text}」`)}</p>
               </li>
             ))}
           </ul>
