@@ -14,16 +14,16 @@ const serviceLd = {
   name: "出張査定・出張買取",
   serviceType: "出張買取",
   description:
-    "大阪府全域のご自宅へ鑑定士が伺い、金・貴金属、ブランド品、時計、古銭、骨董品などをまとめて査定します。出張費・査定料は無料で、金額に納得した場合のみ買い取ります。",
+    "大阪府全域のご自宅へ鑑定士が伺い、着物や昔のゲーム機、メッキのアクセサリーなど片付けで出てきたお品物から、金・貴金属、ブランド品、時計、古銭までまとめて査定します。出張費・査定料は無料で、金額に納得した場合のみ買い取ります。",
   url: `${SITE_URL}/lp/shucchou-kaitori`,
   provider: { "@id": SHOP_ID },
   areaServed: { "@type": "AdministrativeArea", name: "大阪府" },
   offers: { "@type": "Offer", price: 0, priceCurrency: "JPY", description: "出張費・査定料 無料" },
 };
 
-const TITLE = "貴金属・ブランド品・古銭の出張査定｜あなたの鑑定士 関目店";
+const TITLE = "片付けで出てきた物をまとめて出張査定｜あなたの鑑定士 関目店";
 const DESCRIPTION =
-  "大阪府全域へ出張買取。金・貴金属からブランド品・時計・ゲーム機・骨董品まで、ご自宅でまとめて査定します。査定無料・しつこい営業なし。";
+  "大阪府全域へ出張買取。着物・昔のゲーム機・メッキのアクセサリーから、金・ブランド品まで、ご自宅でまとめて査定します。査定無料・しつこい営業なし。";
 
 // 確認用のページなので、公開するまでは検索エンジンに載せない
 // iPhone の画面の角丸やホームバーの下まで描き、下の固定ボタンは安全な範囲に収める
@@ -63,6 +63,7 @@ const LINE_HREF = "https://lin.ee/S1UuIhV";
 
 // PC で左に出す目次
 const NAV = [
+  { href: "#rooms", label: "眠っているお品物" },
   { href: "#flow", label: "出張査定の流れ" },
   { href: "#honest", label: "正直価格について" },
   { href: "#items", label: "査定できるお品物" },
@@ -86,8 +87,32 @@ const STEPS = [
   { icon: "step-3", title: "金額に納得した|場合のみお買取り", text: "お断りでも費用は0円です。" },
 ];
 
+// 片付けで出てきやすい場所ごとに、眠っていそうな物を見せる
+const ROOMS = [
+  { place: "タンスの中", img: "kimono", things: "着物・帯、|ブランドの洋服" },
+  { place: "押し入れの奥", img: "retro-game", things: "昔のゲーム機、|カメラ、テレカ" },
+  { place: "引き出し・宝石箱", img: "mekki", things: "メッキや|古いアクセサリー" },
+  { place: "棚・物置", img: "kibako", things: "木箱入りの品、|食器、電動工具" },
+];
+
 // 写真つきで見せる品目。写真は public/img/shucchou/items/ に正方形で置いてある
-const ITEMS = [
+// 片付けで出てくる物を先に、金・ブランド品をあとに分けて見せる
+const HOME_ITEMS = [
+  { img: "kimono", label: "着物" },
+  { img: "retro-game", label: "昔のゲーム機" },
+  { img: "mekki", label: "メッキ・アクセ" },
+  { img: "kibako", label: "木箱入りの品" },
+  { img: "camera", label: "カメラ" },
+  { img: "kotto", label: "骨董品" },
+  { img: "tableware", label: "ブランド食器" },
+  { img: "gakki", label: "楽器" },
+  { img: "kougu", label: "電動工具" },
+  { img: "teleca", label: "テレカ" },
+  { img: "toreca", label: "トレカ" },
+  { img: "cosme", label: "香水・化粧品" },
+];
+
+const VALUE_ITEMS = [
   { img: "gold", label: "金・プラチナ" },
   { img: "coin", label: "記念金貨" },
   { img: "kosen", label: "古銭・旧銀貨" },
@@ -97,22 +122,12 @@ const ITEMS = [
   { img: "broken", label: "壊れた貴金属" },
   { img: "megane", label: "金縁メガネ" },
   { img: "ticket", label: "商品券・金券" },
-  { img: "teleca", label: "テレカ" },
-  { img: "toreca", label: "トレカ" },
-  { img: "game", label: "ゲーム機" },
-  { img: "camera", label: "カメラ" },
-  { img: "kotto", label: "骨董品" },
-  { img: "tableware", label: "ブランド食器" },
-  { img: "gakki", label: "楽器" },
-  { img: "kougu", label: "電動工具" },
-  { img: "cosme", label: "香水・化粧品" },
 ];
 
 const MORE_ITEMS = [
-  "メッキアクセサリー",
+  "ゲームソフト",
   "ブランド衣類",
   "ブランド靴",
-  "着物",
   "掛け軸",
   "勲章・メダル",
   "家電",
@@ -130,8 +145,8 @@ const REASONS = [
 // person はご相談者のイラスト（/img/shucchou/icons/person-N.png）
 const SCENES = [
   // 「|」は行を変えたい位置。入りきらないときはそこで改行する
-  { person: 1, text: "母のアクセサリーがたくさんあり、|店に持ち込めないので来てほしい" },
-  { person: 2, text: "実家整理で出てきた金貨や|古銭をまとめて査定してほしい" },
+  { person: 1, text: "母のアクセサリーがたくさんあり、|メッキか本物かも分からない" },
+  { person: 2, text: "実家の片付けで出てきた|着物や昔のゲーム機を|まとめて見てほしい" },
   { person: 3, text: "足が悪く、|店舗まで行くのが大変" },
   { person: 4, text: "まずは売れるものか知りたい" },
 ];
@@ -246,6 +261,21 @@ function chunks(text: string) {
   ));
 }
 
+function ItemGrid({ items }: { items: { img: string; label: string }[] }) {
+  return (
+    <ul className="sc-items">
+      {items.map((item) => (
+        <li key={item.label}>
+          <div>
+            <Image src={`/img/shucchou/items/${item.img}.webp`} alt="" width={360} height={360} sizes="120px" />
+          </div>
+          <span>{item.label}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function marked(line: string) {
   return line.split("==").map((part, i) => {
     if (i % 2) return <mark key={i}>{part}</mark>;
@@ -295,12 +325,12 @@ export default function ShucchouPage() {
             大阪府全域対応の出張買取
           </p>
           <h1 className="sc-hero__title">
-            ご自宅に眠るお品物、
+            片付けで出てきた物、
             <br />
             まとめて<em>出張査定</em>します。
           </h1>
           <p className="sc-hero__sub">
-            金・貴金属から、ブランド品・ゲーム機まで。
+            {chunks("着物・昔のゲーム機・メッキ製品から、|金・ブランド品まで。")}
             <strong>持ち込み不要、ご自宅で査定できます。</strong>
           </p>
 
@@ -318,13 +348,13 @@ export default function ShucchouPage() {
               </span>
             </p>
             <div className="sc-hero__coins" aria-hidden>
-              <Image src="/img/shucchou/items/coins.webp" alt="" width={360} height={360} sizes="120px" />
+              <Image src="/img/shucchou/items/kimono.webp" alt="" width={360} height={360} sizes="120px" />
             </div>
             <div className="sc-hero__item sc-hero__item--watch" aria-hidden>
-              <Image src="/img/shucchou/items/watch.webp" alt="" width={360} height={360} sizes="80px" />
+              <Image src="/img/shucchou/items/retro-game.webp" alt="" width={360} height={360} sizes="80px" />
             </div>
             <div className="sc-hero__item sc-hero__item--bag" aria-hidden>
-              <Image src="/img/shucchou/items/bag-center.webp" alt="" width={360} height={360} sizes="80px" />
+              <Image src="/img/shucchou/items/mekki.webp" alt="" width={360} height={360} sizes="80px" />
             </div>
           </div>
 
@@ -344,6 +374,34 @@ export default function ShucchouPage() {
           </ul>
 
           <Cta />
+        </section>
+
+        {/* ───── 1.5 片付けで出てくる物 ───── */}
+        <section className="sc-section sc-rooms" id="rooms">
+          <header className="sc-heading">
+            <p className="sc-heading__en">At home</p>
+            <h2>
+              お家のどこかに、
+              <br />
+              <em>眠っていませんか？</em>
+            </h2>
+          </header>
+          <ul className="sc-rooms__list">
+            {ROOMS.map((room) => (
+              <li key={room.place}>
+                <p className="sc-rooms__place">{room.place}</p>
+                <div className="sc-rooms__photo">
+                  <Image src={`/img/shucchou/items/${room.img}.webp`} alt="" width={360} height={360} sizes="160px" />
+                </div>
+                <p className="sc-rooms__things">{chunks(room.things)}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="sc-rooms__lead">
+            {chunks("メッキか本物か、|値段がつくかどうか、|分からなくても大丈夫。")}
+            <b>{chunks("鑑定士が|一点ずつ見分けます。")}</b>
+          </p>
+          <p className="sc-rooms__note">※お値段がつかない物は、正直にそうお伝えします。</p>
         </section>
 
         {/* ───── 2. 共感 ───── */}
@@ -501,21 +559,13 @@ export default function ShucchouPage() {
             </h2>
           </header>
           <p className="sc-items__lead">
-            金・貴金属はもちろん、
-            <br />
-            ブランド品からゲーム機、骨董品まで。
+            {chunks("片付けで出てきた物から、|金・ブランド品まで。")}
             <b>お家にあるもの、まとめて拝見します。</b>
           </p>
-          <ul className="sc-items">
-            {ITEMS.map((item) => (
-              <li key={item.label}>
-                <div>
-                  <Image src={`/img/shucchou/items/${item.img}.webp`} alt="" width={360} height={360} sizes="120px" />
-                </div>
-                <span>{item.label}</span>
-              </li>
-            ))}
-          </ul>
+          <h3 className="sc-items__group">片付けで出てくるお品物</h3>
+          <ItemGrid items={HOME_ITEMS} />
+          <h3 className="sc-items__group">金・ブランド品も、もちろん</h3>
+          <ItemGrid items={VALUE_ITEMS} />
           <div className="sc-more">
             <p>ほかにも</p>
             <ul>
@@ -772,9 +822,9 @@ export default function ShucchouPage() {
           大阪府全域対応の出張買取
         </p>
         <p className="sc-side__copy">
-          ご自宅に眠る
+          片付けで
           <br />
-          お品物、まとめて
+          出てきた物、まとめて
           <br />
           <em>出張査定</em>します。
         </p>

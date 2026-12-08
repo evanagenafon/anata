@@ -83,7 +83,11 @@ html:has(.sc) {
 }
 .sc-scenes p,
 .sc-honest__lead,
-.sc-steps h3 {
+.sc-steps h3,
+.sc-hero__sub,
+.sc-rooms__things,
+.sc-rooms__lead,
+.sc-items__lead {
   text-wrap: wrap;
 }
 .sc h1,
@@ -375,14 +379,80 @@ html:has(.sc) {
 .sc-hero__item--bag {
   right: 130px;
 }
+/* 丸の中で、写真の四隅（着物を掛けた台の端など）が切れないよう少し内側に置く */
 .sc-hero__coins img,
 .sc-hero__item img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  padding: 9%;
 }
-.sc-hero__item--bag img {
-  transform: scale(1.25);
+
+/* ── 1.5 片付けで出てくる物 ── */
+.sc-rooms__list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.sc-rooms__list li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 8px 12px;
+  border: 1.5px solid var(--gold-light);
+  border-radius: 14px;
+  background: #fff;
+  text-align: center;
+}
+.sc-rooms__place {
+  margin: 0 0 6px;
+  padding: 2px 12px;
+  border-radius: 99px;
+  background: var(--enji);
+  color: #fff;
+  font-size: clamp(13px, 3.9vw, 15.5px);
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.sc-rooms__photo {
+  width: 100%;
+  max-width: 150px;
+  aspect-ratio: 1;
+}
+.sc-rooms__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.sc-rooms__things {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  margin: 6px 0 0;
+  font-size: clamp(15px, 4.3vw, 17px);
+  font-weight: 700;
+  line-height: 1.45;
+}
+.sc-rooms__lead {
+  margin: 22px 0 0;
+  text-align: center;
+  font-size: 17.5px;
+  line-height: 1.7;
+  color: var(--sub);
+}
+.sc-rooms__lead b {
+  display: block;
+  margin-top: 4px;
+  color: var(--red);
+  font-family: var(--serif);
+  font-size: 22px;
+}
+.sc-rooms__note {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--sub);
 }
 
 .sc-hero__badges {
@@ -864,6 +934,25 @@ html:has(.sc) {
   display: block;
   color: var(--ink);
   font-size: 19px;
+}
+.sc-items__group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 26px 0 12px;
+  color: var(--enji);
+  font-size: 19px;
+  white-space: nowrap;
+}
+.sc-items__group::before,
+.sc-items__group::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--gold-light);
+}
+.sc-items__lead + .sc-items__group {
+  margin-top: 0;
 }
 .sc-items {
   display: grid;
