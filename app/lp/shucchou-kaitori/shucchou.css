@@ -448,12 +448,6 @@ html:has(.sc) {
   font-family: var(--serif);
   font-size: 22px;
 }
-.sc-rooms__note {
-  margin: 10px 0 0;
-  text-align: center;
-  font-size: 14px;
-  color: var(--sub);
-}
 
 .sc-hero__badges {
   display: grid;

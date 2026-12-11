@@ -401,7 +401,6 @@ export default function ShucchouPage() {
             {chunks("メッキか本物か、|値段がつくかどうか、|分からなくても大丈夫。")}
             <b>{chunks("鑑定士が|一点ずつ見分けます。")}</b>
           </p>
-          <p className="sc-rooms__note">※お値段がつかない物は、正直にそうお伝えします。</p>
         </section>
 
         {/* ───── 2. 共感 ───── */}
