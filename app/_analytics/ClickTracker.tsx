@@ -13,7 +13,7 @@ function placeOf(el: Element): string {
 }
 
 /**
- * 電話リンクと LINE リンクが押された回数を GA4 に送る。
+ * 電話・LINE・Googleマップのリンクが押された回数を GA4 に送る。
  * リンク 1 つずつに仕掛けず、ページ全体のクリックをここで拾う。
  */
 export default function ClickTracker() {
@@ -26,7 +26,9 @@ export default function ClickTracker() {
         ? "tel_click"
         : /^https:\/\/(lin\.ee|line\.me)\//.test(href)
           ? "line_click"
-          : null;
+          : /^https:\/\/(www\.google\.[a-z.]+\/maps|maps\.google\.|maps\.app\.goo\.gl|goo\.gl\/maps)/.test(href)
+            ? "map_click"
+            : null;
       if (!event) return;
       sendGAEvent("event", event, { place: placeOf(link), page_path: window.location.pathname });
     };
