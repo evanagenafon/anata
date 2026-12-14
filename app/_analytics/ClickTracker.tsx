@@ -12,8 +12,12 @@ function placeOf(el: Element): string {
   return el.closest("section[id]")?.id || "other";
 }
 
+// Microsoft Clarity のタグが読み込まれていれば window.clarity がある（本番だけ）
+type ClarityFn = (command: "event" | "set", ...args: string[]) => void;
+
 /**
  * 電話・LINE・Googleマップのリンクが押された回数を GA4 に送る。
+ * Clarity にも同じ名前のイベントとして送り、押した人の録画だけを絞り込めるようにする。
  * リンク 1 つずつに仕掛けず、ページ全体のクリックをここで拾う。
  */
 export default function ClickTracker() {
@@ -30,7 +34,13 @@ export default function ClickTracker() {
             ? "map_click"
             : null;
       if (!event) return;
-      sendGAEvent("event", event, { place: placeOf(link), page_path: window.location.pathname });
+      const place = placeOf(link);
+      sendGAEvent("event", event, { place, page_path: window.location.pathname });
+      const clarity = (window as unknown as { clarity?: ClarityFn }).clarity;
+      if (typeof clarity === "function") {
+        clarity("event", event);
+        clarity("set", "click_place", place);
+      }
     };
     document.addEventListener("click", onClick, { capture: true });
     return () => document.removeEventListener("click", onClick, { capture: true });
