@@ -922,28 +922,8 @@ main > .sc-guarantee:first-child {
   color: #fff;
 }
 .sc-case__gain p {
-  position: relative;
-  padding: 0 10px;
+  padding: 0 4px;
   font-size: clamp(12.5px, 3.9vw, 16px);
-}
-/* 見出しの両側の金の斜線 */
-.sc-case__gain p::before,
-.sc-case__gain p::after {
-  content: "";
-  position: absolute;
-  bottom: 4px;
-  width: 2px;
-  height: 16px;
-  border-radius: 2px;
-  background: #e8c56c;
-}
-.sc-case__gain p::before {
-  left: 0;
-  transform: rotate(-28deg);
-}
-.sc-case__gain p::after {
-  right: 0;
-  transform: rotate(28deg);
 }
 .sc-case__gain b {
   margin-top: 2px;
