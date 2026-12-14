@@ -85,8 +85,6 @@ html:has(.sc) {
 .sc-honest__lead,
 .sc-steps h3,
 .sc-hero__sub,
-.sc-rooms__things,
-.sc-rooms__lead,
 .sc-items__lead {
   text-wrap: wrap;
 }
@@ -320,76 +318,6 @@ main > .sc-hero:not(:first-child) {
   display: block;
   color: var(--ink);
   font-size: 18.5px;
-}
-
-/* 左に「鑑定士がご自宅へ伺います」、右に写真の丸を3つ寄せて置く */
-.sc-hero__visual {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 16px 14px 16px 20px;
-  border-radius: 18px;
-  background:
-    radial-gradient(90% 120% at 20% 100%, rgba(255, 255, 255, 0.16), transparent 60%),
-    linear-gradient(135deg, #8b1a2d 0%, var(--enji-deep) 100%);
-  box-shadow: inset 0 0 0 2px rgba(236, 217, 166, 0.55);
-}
-.sc-hero__visit {
-  flex: none;
-  margin: 0;
-  color: #fff;
-  font-family: var(--serif);
-  font-weight: 700;
-  font-size: 18px;
-  line-height: 1.35;
-  white-space: nowrap;
-}
-.sc-hero__visit b {
-  color: var(--gold-light);
-  font-size: clamp(27px, 8.4vw, 32.5px);
-  line-height: 1.25;
-}
-.sc-hero__circles {
-  position: relative;
-  flex: none;
-  width: clamp(132px, 42vw, 170px);
-  height: clamp(106px, 33.6vw, 136px);
-}
-.sc-hero__coins,
-.sc-hero__item {
-  position: absolute;
-  overflow: hidden;
-  border-radius: 50%;
-  border: 3px solid var(--gold-light);
-  background: #fff;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
-}
-.sc-hero__coins {
-  top: 4%;
-  right: 0;
-  width: 66%;
-  aspect-ratio: 1;
-}
-.sc-hero__item {
-  width: 40%;
-  aspect-ratio: 1;
-}
-.sc-hero__item--watch {
-  bottom: 0;
-  left: 16%;
-}
-.sc-hero__item--bag {
-  top: 0;
-  left: 0;
-}
-/* 丸の中で、写真の四隅（着物を掛けた台の端など）が切れないよう少し内側に置く */
-.sc-hero__coins img,
-.sc-hero__item img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  padding: 9%;
 }
 
 /* ── 1.2 最低買取価格の保証 ── */
@@ -1175,67 +1103,6 @@ main > .sc-guarantee:first-child {
   color: var(--enji);
   font-family: var(--serif);
   font-size: clamp(22px, 6.4vw, 26px);
-}
-
-/* ── 1.5 片付けで出てくる物 ── */
-.sc-rooms__list {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-.sc-rooms__list li {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 10px 8px 12px;
-  border: 1.5px solid var(--gold-light);
-  border-radius: 14px;
-  background: #fff;
-  text-align: center;
-}
-.sc-rooms__place {
-  margin: 0 0 6px;
-  padding: 2px 12px;
-  border-radius: 99px;
-  background: var(--enji);
-  color: #fff;
-  font-size: clamp(13px, 3.9vw, 15.5px);
-  font-weight: 700;
-  line-height: 1.5;
-  white-space: nowrap;
-}
-.sc-rooms__photo {
-  width: 100%;
-  max-width: 150px;
-  aspect-ratio: 1;
-}
-.sc-rooms__photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.sc-rooms__things {
-  flex: 1;
-  display: grid;
-  place-items: center;
-  margin: 6px 0 0;
-  font-size: clamp(15px, 4.3vw, 17px);
-  font-weight: 700;
-  line-height: 1.45;
-}
-.sc-rooms__lead {
-  margin: 22px 0 0;
-  text-align: center;
-  font-size: 17.5px;
-  line-height: 1.7;
-  color: var(--sub);
-}
-.sc-rooms__lead b {
-  display: block;
-  margin-top: 4px;
-  color: var(--red);
-  font-family: var(--serif);
-  font-size: 22px;
 }
 
 .sc-hero__badges {
@@ -2648,15 +2515,9 @@ main > .sc-guarantee:first-child {
     padding: 2px 7px;
     font-size: 12px;
   }
-  /* 320px 幅などの小さい画面：上の帯とヒーローの写真を詰める */
+  /* 320px 幅などの小さい画面：上の帯を詰める */
   .sc-top__shop,
   .sc-top__tel small {
     display: none;
-  }
-  .sc-hero__visit {
-    font-size: 15.5px;
-  }
-  .sc-hero__visit b {
-    font-size: 27px;
   }
 }

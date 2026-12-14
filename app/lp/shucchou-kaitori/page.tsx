@@ -65,7 +65,6 @@ const LINE_HREF = "https://lin.ee/S1UuIhV";
 const NAV = [
   { href: "#guarantee", label: "最低買取価格の保証" },
   { href: "#case", label: "片付けで、お金がもらえる" },
-  { href: "#rooms", label: "眠っているお品物" },
   { href: "#flow", label: "出張査定の流れ" },
   { href: "#honest", label: "正直価格について" },
   { href: "#items", label: "査定できるお品物" },
@@ -175,13 +174,6 @@ const WELCOME_ITEMS = [
   { place: "棚・物置", name: "木箱入りの品", img: "kibako" },
   { place: "棚・物置", name: "食器", img: "tableware" },
   { place: "棚・物置", name: "電動工具", img: "kougu" },
-];
-
-const ROOMS = [
-  { place: "タンスの中", img: "kimono", things: "着物・帯、|ブランドの洋服" },
-  { place: "押し入れの奥", img: "retro-game", things: "昔のゲーム機、|カメラ、テレカ" },
-  { place: "引き出し・宝石箱", img: "mekki", things: "メッキや|古いアクセサリー" },
-  { place: "棚・物置", img: "kibako", things: "木箱入りの品、|食器、電動工具" },
 ];
 
 // 写真つきで見せる品目。写真は public/img/shucchou/items/ に正方形で置いてある
@@ -623,29 +615,6 @@ export default function ShucchouPage() {
             <strong>持ち込み不要、ご自宅で査定できます。</strong>
           </p>
 
-          <div className="sc-hero__visual">
-            <p className="sc-hero__visit">
-              <span>
-                鑑定士が
-                <br />
-                <b>ご自宅へ</b>
-                <br />
-                伺います
-              </span>
-            </p>
-            <div className="sc-hero__circles" aria-hidden>
-              <div className="sc-hero__coins">
-                <Image src="/img/shucchou/items/kimono.webp" alt="" width={360} height={360} sizes="120px" />
-              </div>
-              <div className="sc-hero__item sc-hero__item--watch">
-                <Image src="/img/shucchou/items/retro-game.webp" alt="" width={360} height={360} sizes="80px" />
-              </div>
-              <div className="sc-hero__item sc-hero__item--bag">
-                <Image src="/img/shucchou/items/mekki.webp" alt="" width={360} height={360} sizes="80px" />
-              </div>
-            </div>
-          </div>
-
           <ul className="sc-hero__badges">
             <li>
               <i className="ri-checkbox-circle-fill" aria-hidden />
@@ -662,33 +631,6 @@ export default function ShucchouPage() {
           </ul>
 
           <Cta />
-        </section>
-
-        {/* ───── 1.5 片付けで出てくる物 ───── */}
-        <section className="sc-section sc-rooms" id="rooms">
-          <header className="sc-heading">
-            <p className="sc-heading__en">At home</p>
-            <h2>
-              お家のどこかに、
-              <br />
-              <em>眠っていませんか？</em>
-            </h2>
-          </header>
-          <ul className="sc-rooms__list">
-            {ROOMS.map((room) => (
-              <li key={room.place}>
-                <p className="sc-rooms__place">{room.place}</p>
-                <div className="sc-rooms__photo">
-                  <Image src={`/img/shucchou/items/${room.img}.webp`} alt="" width={360} height={360} sizes="160px" />
-                </div>
-                <p className="sc-rooms__things">{chunks(room.things)}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="sc-rooms__lead">
-            {chunks("メッキか本物か、|値段がつくかどうか、|分からなくても大丈夫。")}
-            <b>{chunks("鑑定士が|一点ずつ見分けます。")}</b>
-          </p>
         </section>
 
         {/* ───── 2. 共感 ───── */}
