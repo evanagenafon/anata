@@ -83,8 +83,9 @@ export default function RootLayout({
       </body>
       {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
       {CLARITY_ID && (
+        // id を "clarity" にすると、window.clarity がこの script 要素を指してしまい計測が始まらないので別名にする
         <Script
-          id="clarity"
+          id="ms-clarity-init"
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",${JSON.stringify(CLARITY_ID)});`,
