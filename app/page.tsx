@@ -217,6 +217,20 @@ function Arrow() {
   return <i className="ri-arrow-right-line" aria-hidden />;
 }
 
+// フリーダイヤルのマーク（白い四角に、線と輪がふたつ）。線の色は CSS の color で決める
+function FreeDialMark() {
+  return (
+    <svg className="rn-fd" viewBox="0 0 34 22" aria-hidden>
+      <rect width="34" height="22" rx="2" fill="#fff" />
+      <g fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round">
+        <path d="M2.5 5.5H31.5" />
+        <path d="M5.72 5.5L12.58 10.31A4.5 4.5 0 1 1 7.42 10.31L14.28 5.5" />
+        <path d="M19.72 5.5L26.58 10.31A4.5 4.5 0 1 1 21.42 10.31L28.28 5.5" />
+      </g>
+    </svg>
+  );
+}
+
 // タイトルや説明文（検索・SNS 用）は app/layout.tsx にある
 export default function HomePage() {
   return (
@@ -240,9 +254,12 @@ export default function HomePage() {
               </a>
             ))}
           </nav>
-          <a href="tel:0120921464" className="rn-header-cta">
-            無料査定
-            <Arrow />
+          <a href="tel:0120921464" className="rn-header-tel">
+            <span className="rn-header-tel-num">
+              <FreeDialMark />
+              0120-921-464
+            </span>
+            <span className="rn-header-tel-note">担当スタッフが丁寧に対応いたします</span>
           </a>
 
           <details className="rn-menu group">
