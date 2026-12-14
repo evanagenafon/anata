@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Noto_Sans_JP, Noto_Serif_JP } from "next/font/google";
+import Script from "next/script";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import ClickTracker from "./_analytics/ClickTracker";
 import { OG_IMAGE } from "./_seo/business";
@@ -10,6 +11,10 @@ import "./globals.css";
 // 別の ID で試したいときは NEXT_PUBLIC_GA_ID で上書きできる
 const GA_ID =
   process.env.NEXT_PUBLIC_GA_ID ?? (process.env.NODE_ENV === "production" ? "G-15JQNMB252" : undefined);
+
+// Microsoft Clarity（ヒートマップ・録画）のプロジェクト ID。GA と同じく本番でだけ計測する
+const CLARITY_ID =
+  process.env.NEXT_PUBLIC_CLARITY_ID ?? (process.env.NODE_ENV === "production" ? "zspzvyhnvx" : undefined);
 
 const notoSans = Noto_Sans_JP({
   subsets: ["latin"],
@@ -77,6 +82,15 @@ export default function RootLayout({
         {GA_ID && <ClickTracker />}
       </body>
       {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
+      {CLARITY_ID && (
+        <Script
+          id="clarity"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",${JSON.stringify(CLARITY_ID)});`,
+          }}
+        />
+      )}
     </html>
   );
 }

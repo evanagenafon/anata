@@ -15,6 +15,7 @@ export const metadata: Metadata = {
 const TEL = "0120-921-464";
 const TEL_HREF = "tel:0120921464";
 const ENACTED = "2026年11月30日";
+const REVISED = "2026年12月14日";
 
 // 本文。text は段落、list は箇条書き
 const SECTIONS: { title: string; text?: string[]; list?: string[]; after?: string[] }[] = [
@@ -64,7 +65,7 @@ const SECTIONS: { title: string; text?: string[]; list?: string[]; after?: strin
   {
     title: "6. アクセス解析ツールの利用",
     text: [
-      "当サイトは、ご利用状況を把握してサービスを改善するため、Google アナリティクスを利用しています。Cookie を使って、閲覧されたページやボタンが押された回数などを集めますが、個人を特定する情報は含みません。Cookie は、ブラウザの設定で無効にできます。",
+      "当サイトは、ご利用状況を把握してサービスを改善するため、Google アナリティクスと Microsoft Clarity を利用しています。Cookie などを使って、閲覧されたページ、ボタンが押された回数、ページ内でのスクロールやタップの位置などを集めますが、個人を特定する情報は含みません。これらの情報は Google および Microsoft にも送られ、各社のプライバシーポリシー（Google：https://policies.google.com/privacy、Microsoft：https://privacy.microsoft.com/privacystatement）に従って取り扱われます。Cookie は、ブラウザの設定で無効にできます。",
     ],
   },
   {
@@ -142,7 +143,7 @@ export default function PrivacyPage() {
           </dl>
         </section>
 
-        <p className="pv-date">制定日：{ENACTED}</p>
+        <p className="pv-date">制定日：{ENACTED}　改定日：{REVISED}</p>
 
         <Link href="/lp/shucchou-kaitori" className="pv-back">
           <i className="ri-arrow-left-s-line" aria-hidden />
