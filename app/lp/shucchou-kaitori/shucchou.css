@@ -1105,6 +1105,18 @@ main > .sc-guarantee:first-child {
   font-size: clamp(22px, 6.4vw, 26px);
 }
 
+/* 説明の下の写真：女性のまわりに片付けで出てくる物。画面の端まで広げて大きく見せる */
+.sc-hero__scene {
+  margin: 4px calc(-1 * var(--gutter)) 0;
+}
+.sc-hero__scene img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.sc-hero__scene + .sc-hero__badges {
+  margin-top: 16px;
+}
 .sc-hero__badges {
   display: grid;
   grid-template-columns: 1fr 1fr;

@@ -615,6 +615,16 @@ export default function ShucchouPage() {
             <strong>持ち込み不要、ご自宅で査定できます。</strong>
           </p>
 
+          <div className="sc-hero__scene">
+            <Image
+              src="/img/shucchou/hero-scene.webp"
+              alt="着物・ゲーム機・カメラ・バッグ・金やパールのアクセサリーに囲まれて喜ぶ女性"
+              width={1536}
+              height={1024}
+              sizes="(max-width: 480px) 100vw, 480px"
+            />
+          </div>
+
           <ul className="sc-hero__badges">
             <li>
               <i className="ri-checkbox-circle-fill" aria-hidden />
