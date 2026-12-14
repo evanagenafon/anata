@@ -264,11 +264,6 @@
   width: 30px;
   height: auto;
   flex: none;
-  color: var(--rn-red-deep);
-}
-
-.rn-header-tel:hover .rn-fd {
-  color: #8a0b1f;
 }
 
 .rn-header-tel-note {
