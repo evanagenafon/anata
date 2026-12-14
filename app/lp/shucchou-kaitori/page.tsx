@@ -63,6 +63,8 @@ const LINE_HREF = "https://lin.ee/S1UuIhV";
 
 // PC で左に出す目次
 const NAV = [
+  { href: "#guarantee", label: "最低買取価格の保証" },
+  { href: "#case", label: "片付けで、お金がもらえる" },
   { href: "#rooms", label: "眠っているお品物" },
   { href: "#flow", label: "出張査定の流れ" },
   { href: "#honest", label: "正直価格について" },
@@ -77,8 +79,8 @@ const WORRIES = [
   { icon: "worry-2", text: "量が多くて運べない" },
   { icon: "worry-3", text: "実家の片付けでまとめて見てほしい" },
   { icon: "worry-4", text: "売れるかわからないものが多い" },
-  { icon: "worry-5", text: "無理に売らされそうで不安" },
-  { icon: "worry-6", text: "まずは金額だけ知りたい" },
+  { icon: "concern-bubble", text: "無理に売らされそうで不安" },
+  { icon: "estimate-search", text: "まずは金額だけ知りたい" },
 ];
 
 const STEPS = [
@@ -87,7 +89,94 @@ const STEPS = [
   { icon: "step-3", title: "金額に納得した|場合のみお買取り", text: "お断りでも費用は0円です。" },
 ];
 
+// どの家にもありそうな物と、最低買取価格の保証。img が無い物は写真の代わりにアイコンを出す
+// unit は価格のあとの単位（メッキは 1g あたり）
+// appeals は写真の横に出す吹き出し（| で改行、[ ] で囲んだ字は大きく）。note は ※ の注記（| で行を分ける）
+const GUARANTEES: {
+  name: string;
+  img?: string;
+  icon?: string;
+  price: string;
+  unit?: string;
+  fixed?: boolean;
+  /** 度数などで金額が分かれる物。あるときは price の代わりにこちらを並べる */
+  tiers?: { label: string; price: string }[];
+  appeals?: string[];
+  /** 吹き出しを写真の上ではなく、写真の下の空いた所に並べる */
+  appealsBelow?: boolean;
+  note?: string;
+}[] = [
+  { name: "古いデジカメ", img: "digicam", price: "500" },
+  { name: "メッキアクセサリー", img: "mekki", price: "5", unit: "円/g", appeals: ["何グラム|でも|OK!"], note: "制限なし。何グラムでも買います。" },
+  { name: "ジッポ", img: "zippo", price: "500" },
+  { name: "ダンヒルライター", img: "dunhill", price: "2,000" },
+  { name: "セイコー・シチズン|自動巻き・手巻き", img: "watch-seiko", price: "800", appeals: ["なんでも|OK!"] },
+  { name: "パールネックレス", img: "pearl", price: "2,000" },
+  { name: "淡水パール", img: "pearl-fresh", price: "500" },
+  { name: "壊れたスマホ", img: "smartphone", price: "300", appeals: ["画面割れ|でも|OK!"] },
+  { name: "旧100円銀貨", img: "ginka100", price: "450" },
+  { name: "旧1000円銀貨", img: "ginka1000", price: "3,200" },
+  {
+    name: "テレカ",
+    img: "teleca50",
+    price: "350",
+    fixed: true,
+    tiers: [
+      { label: "50度数", price: "350" },
+      { label: "100・105度数", price: "750" },
+    ],
+    note: "未使用に限ります。",
+  },
+  {
+    name: "シャネル|使いかけコスメ・香水",
+    img: "cosme",
+    price: "500",
+    appeals: ["つかいかけ|でも|OK!", "[量]が|減っていても|OK!"],
+    appealsBelow: true,
+    note: "小瓶は対象外です。|香水の残量3割以下は対象外となります。",
+  },
+  { name: "ガラケー", img: "garakei", price: "200" },
+  { name: "珊瑚・べっ甲・琥珀アクセサリー", img: "coral", price: "1,000" },
+  { name: "木箱入り陶器", img: "kibako-touki", price: "300" },
+  { name: "ノーブランドバッグ", img: "bag-nobrand", price: "50" },
+];
+
+// 田中さんの例。保証額だけで計算している（GUARANTEES の金額 × 数）
+const CASE_ITEMS = [
+  { name: "使っていないデジカメ", qty: "3台", yen: 1500 },
+  { name: "ジッポ", qty: "2個", yen: 1000 },
+  { name: "メッキのアクセサリー", qty: "120g", yen: 600 },
+  { name: "テレカ（未使用）", qty: "10枚", yen: 3500 },
+  { name: "ガラケー", qty: "2台", yen: 400 },
+  { name: "壊れたスマホ", qty: "1台", yen: 300 },
+  { name: "使いかけの香水・コスメ", qty: "4点", yen: 2000 },
+  { name: "ノーブランドバッグ", qty: "5個", yen: 250 },
+];
+const CASE_TOTAL = CASE_ITEMS.reduce((sum, item) => sum + item.yen, 0);
+const CLEANING_COST = 25000;
+
 // 片付けで出てきやすい場所ごとに、眠っていそうな物を見せる
+// 黄色い丸の吹き出し（| で改行、[ ] で囲んだ字は大きく）
+function bubbles(appeals?: string[]) {
+  return appeals?.map((text, i) => (
+    <span key={text} className={`sc-coupon__bubble sc-coupon__bubble--${i + 1}`}>
+      {text.split("|").map((line) => (
+        <span key={line}>{line.split(/\[(.+?)\]/).map((part, j) => (j % 2 ? <b key={j}>{part}</b> : part))}</span>
+      ))}
+    </span>
+  ));
+}
+
+// 保証コーナーの下に並べる「買取歓迎」の品（金額の保証はない物）
+const WELCOME_ITEMS = [
+  { place: "タンスの中", name: "着物・帯", img: "kimono" },
+  { place: "押し入れの奥", name: "昔のゲーム機", img: "retro-game" },
+  { place: "押し入れの奥", name: "スポーツ用品", img: "sports" },
+  { place: "棚・物置", name: "木箱入りの品", img: "kibako" },
+  { place: "棚・物置", name: "食器", img: "tableware" },
+  { place: "棚・物置", name: "電動工具", img: "kougu" },
+];
+
 const ROOMS = [
   { place: "タンスの中", img: "kimono", things: "着物・帯、|ブランドの洋服" },
   { place: "押し入れの奥", img: "retro-game", things: "昔のゲーム機、|カメラ、テレカ" },
@@ -318,6 +407,206 @@ export default function ShucchouPage() {
       </header>
 
       <main>
+        {/* ───── 1.2 最低買取価格の保証 ───── */}
+        <section className="sc-section sc-guarantee" id="guarantee">
+          <header className="sc-heading sc-guarantee__heading">
+            <div className="sc-guarantee__staff">
+              <Image src="/img/shucchou/staff-top.png" alt="笑顔で案内する女性" width={620} height={577} preload sizes="160px" />
+            </div>
+            <div className="sc-guarantee__title">
+              <p className="sc-heading__en">Guarantee</p>
+              <h2>
+                こんなお品物、
+                <br />
+                <em>眠っていませんか？</em>
+              </h2>
+            </div>
+          </header>
+          <p className="sc-guarantee__badge">
+            <b>全部</b>この金額<b>以上</b>で<b>買取保証！</b>
+          </p>
+          <ul className="sc-coupons">
+            {GUARANTEES.map((item) => (
+              <li key={item.name} className={`sc-coupon${item.img ? ` sc-coupon--${item.img}` : ""}`}>
+                <p className="sc-coupon__head">
+                  <span className="sc-coupon__label">買取保証</span>
+                  <span className="sc-coupon__name">{chunks(item.name)}</span>
+                </p>
+                <div className="sc-coupon__photo">
+                  {item.img ? (
+                    <Image src={`/img/shucchou/items/${item.img}.webp`} alt="" width={360} height={360} sizes="140px" />
+                  ) : (
+                    <i className={item.icon} aria-hidden />
+                  )}
+                  <span className="sc-coupon__cash">
+                    現金
+                    <br />
+                    買取
+                  </span>
+                  {!item.appealsBelow && bubbles(item.appeals)}
+                </div>
+                <div className="sc-coupon__offer">
+                  {item.appealsBelow && <div className="sc-coupon__appeals">{bubbles(item.appeals)}</div>}
+                  {item.tiers ? (
+                    <dl className="sc-coupon__tiers">
+                      {item.tiers.map((tier) => (
+                        <div key={tier.label}>
+                          <dt>{tier.label}</dt>
+                          <dd className="sc-coupon__num">
+                            {tier.price}
+                            <small>円</small>
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  ) : (
+                    <p className="sc-coupon__price">
+                      {!item.fixed && <span className="sc-coupon__min">最低</span>}
+                      <span className={`sc-coupon__num${item.price.length > 3 ? " sc-coupon__num--long" : ""}`}>
+                        {item.price}
+                        <small>{item.unit ?? "円"}</small>
+                      </span>
+                    </p>
+                  )}
+                  <p className="sc-coupon__buy">で買い取ります</p>
+                </div>
+                {item.note ? (
+                  <ul className="sc-coupon__notes">
+                    {item.note.split("|").map((line) => (
+                      <li key={line}>※{line}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <span aria-hidden />
+                )}
+              </li>
+            ))}
+          </ul>
+
+          <div className="sc-welcome">
+            <p className="sc-welcome__band">
+              こんなお品物も<b>買取歓迎！</b>
+            </p>
+            <ul className="sc-welcome__list">
+              {WELCOME_ITEMS.map((item) => (
+                <li key={item.name}>
+                  <span className="sc-welcome__place">{item.place}</span>
+                  <div className="sc-welcome__photo">
+                    <Image src={`/img/shucchou/items/${item.img}.webp`} alt="" width={360} height={360} sizes="110px" />
+                  </div>
+                  <p className="sc-welcome__name">{item.name}</p>
+                </li>
+              ))}
+            </ul>
+            <div className="sc-coupon sc-coupon--wide">
+              <div className="sc-coupon__photo">
+                <Image src="/img/shucchou/items/audio.webp" alt="" width={360} height={360} sizes="140px" />
+              </div>
+              <div>
+                <p className="sc-coupon__wide-name">{chunks("ゲーム機・ウォークマン・|オーディオ機器なども")}</p>
+                <p className="sc-coupon__welcome">買取歓迎！</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="sc-record">
+            <p className="sc-record__lead">{chunks("中には、|こんな金額になる物も！")}</p>
+            <div className="sc-record__card">
+              <span className="sc-record__ribbon">買取実績</span>
+              <div className="sc-record__photo">
+                <Image
+                  src="/img/shucchou/items/walkman-rh1.webp"
+                  alt="SONY Hi-MD ウォークマン MZ-RH1 S"
+                  width={360}
+                  height={360}
+                  sizes="150px"
+                />
+              </div>
+              <div className="sc-record__body">
+                <p className="sc-record__maker">SONY</p>
+                <p className="sc-record__name">{chunks("Hi-MD ウォークマン|MZ-RH1 S")}</p>
+                <p className="sc-record__price">
+                  <span className="sc-record__label">買取金額</span>
+                  <span className="sc-coupon__num">
+                    50,000<small>円</small>
+                  </span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ───── 1.3 田中さんの例 ───── */}
+        <section className="sc-section sc-section--tint sc-case" id="case">
+          <header className="sc-heading">
+            <p className="sc-heading__en">Case</p>
+            <h2>
+              片付けるだけで、
+              <br />
+              <em>お金がもらえる！</em>
+            </h2>
+          </header>
+          <div className="sc-case__card">
+            <p className="sc-case__who">
+              <span className="sc-case__face">
+                <Image src="/img/shucchou/icons/person-2.png" alt="" width={256} height={256} sizes="64px" />
+              </span>
+              <span className="sc-case__name">田中さんの場合</span>
+            </p>
+            <div className="sc-case__compare">
+              <div className="sc-case__cost">
+                <span className="sc-case__tag">ワンルームの例</span>
+                <p>{chunks("お掃除を|業者に頼むと")}</p>
+                <b>
+                  {CLEANING_COST.toLocaleString()}
+                  <small>円以上</small>
+                </b>
+                <span>の出費…</span>
+              </div>
+              <i className="sc-case__arrow" aria-hidden />
+              <div className="sc-case__gain">
+                <p>{chunks("あなたの鑑定士の|出張買取なら")}</p>
+                <b>
+                  {CASE_TOTAL.toLocaleString()}
+                  <small>円</small>
+                </b>
+                <span>もらえる！</span>
+                <Image className="sc-case__coins" src="/img/shucchou/coin-stack.svg" alt="" width={100} height={72} />
+              </div>
+            </div>
+            <p className="sc-case__lead">
+              <span>
+                {chunks("使っていないものが、|")}
+                <em>こんな金額に。</em>
+              </span>
+            </p>
+            <dl className="sc-case__list">
+              {CASE_ITEMS.map((item) => (
+                <div key={item.name}>
+                  <dt>
+                    {item.name}
+                    <small>{item.qty}</small>
+                  </dt>
+                  <dd>{item.yen.toLocaleString()}円</dd>
+                </div>
+              ))}
+            </dl>
+            <dl className="sc-case__total">
+              <dt>買取金額 合計</dt>
+              <dd>
+                {CASE_TOTAL.toLocaleString()}
+                <small>円</small>
+              </dd>
+            </dl>
+            <p className="sc-case__note">※上の保証額だけで計算した一例です。</p>
+          </div>
+          <p className="sc-case__refresh">
+            {chunks("リサイクル・断捨離で、")}
+            <b>{chunks("家もお財布も心も|リフレッシュ！")}</b>
+          </p>
+          <Cta compact />
+        </section>
+
         {/* ───── 1. ファーストビュー ───── */}
         <section className="sc-hero">
           <p className="sc-hero__eyebrow">
@@ -335,9 +624,6 @@ export default function ShucchouPage() {
           </p>
 
           <div className="sc-hero__visual">
-            <div className="sc-hero__staff">
-              <Image src="/img/shucchou/staff-top.png" alt="笑顔で案内する女性" width={620} height={577} preload sizes="200px" />
-            </div>
             <p className="sc-hero__visit">
               <span>
                 鑑定士が
@@ -347,14 +633,16 @@ export default function ShucchouPage() {
                 伺います
               </span>
             </p>
-            <div className="sc-hero__coins" aria-hidden>
-              <Image src="/img/shucchou/items/kimono.webp" alt="" width={360} height={360} sizes="120px" />
-            </div>
-            <div className="sc-hero__item sc-hero__item--watch" aria-hidden>
-              <Image src="/img/shucchou/items/retro-game.webp" alt="" width={360} height={360} sizes="80px" />
-            </div>
-            <div className="sc-hero__item sc-hero__item--bag" aria-hidden>
-              <Image src="/img/shucchou/items/mekki.webp" alt="" width={360} height={360} sizes="80px" />
+            <div className="sc-hero__circles" aria-hidden>
+              <div className="sc-hero__coins">
+                <Image src="/img/shucchou/items/kimono.webp" alt="" width={360} height={360} sizes="120px" />
+              </div>
+              <div className="sc-hero__item sc-hero__item--watch">
+                <Image src="/img/shucchou/items/retro-game.webp" alt="" width={360} height={360} sizes="80px" />
+              </div>
+              <div className="sc-hero__item sc-hero__item--bag">
+                <Image src="/img/shucchou/items/mekki.webp" alt="" width={360} height={360} sizes="80px" />
+              </div>
             </div>
           </div>
 

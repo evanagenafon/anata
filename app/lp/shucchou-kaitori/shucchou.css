@@ -272,6 +272,10 @@ html:has(.sc) {
 }
 
 /* ── 1. ファーストビュー ── */
+/* 一番上ではなく途中に置いたときは、上の区切りとの間を少しあける */
+main > .sc-hero:not(:first-child) {
+  padding-top: 30px;
+}
 .sc-hero {
   padding: 16px var(--gutter) 32px;
   background:
@@ -318,28 +322,21 @@ html:has(.sc) {
   font-size: 18.5px;
 }
 
+/* 左に「鑑定士がご自宅へ伺います」、右に写真の丸を3つ寄せて置く */
 .sc-hero__visual {
-  position: relative;
-  height: 172px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px 14px 16px 20px;
   border-radius: 18px;
   background:
     radial-gradient(90% 120% at 20% 100%, rgba(255, 255, 255, 0.16), transparent 60%),
     linear-gradient(135deg, #8b1a2d 0%, var(--enji-deep) 100%);
   box-shadow: inset 0 0 0 2px rgba(236, 217, 166, 0.55);
 }
-.sc-hero__staff {
-  position: absolute;
-  left: 2px;
-  bottom: 0;
-  width: 186px;
-  overflow: hidden;
-  border-bottom-left-radius: 16px;
-}
 .sc-hero__visit {
-  position: absolute;
-  /* 女性が立てた指（写真の右端）と重ならない位置から始める */
-  left: clamp(178px, 50vw, 198px);
-  top: 16px;
+  flex: none;
   margin: 0;
   color: #fff;
   font-family: var(--serif);
@@ -350,8 +347,14 @@ html:has(.sc) {
 }
 .sc-hero__visit b {
   color: var(--gold-light);
-  font-size: 32.5px;
+  font-size: clamp(27px, 8.4vw, 32.5px);
   line-height: 1.25;
+}
+.sc-hero__circles {
+  position: relative;
+  flex: none;
+  width: clamp(132px, 42vw, 170px);
+  height: clamp(106px, 33.6vw, 136px);
 }
 .sc-hero__coins,
 .sc-hero__item {
@@ -363,21 +366,22 @@ html:has(.sc) {
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
 }
 .sc-hero__coins {
-  right: -6px;
-  bottom: -12px;
-  width: 92px;
-  height: 92px;
+  top: 4%;
+  right: 0;
+  width: 66%;
+  aspect-ratio: 1;
 }
 .sc-hero__item {
-  bottom: -8px;
-  width: 60px;
-  height: 60px;
+  width: 40%;
+  aspect-ratio: 1;
 }
 .sc-hero__item--watch {
-  right: 78px;
+  bottom: 0;
+  left: 16%;
 }
 .sc-hero__item--bag {
-  right: 130px;
+  top: 0;
+  left: 0;
 }
 /* 丸の中で、写真の四隅（着物を掛けた台の端など）が切れないよう少し内側に置く */
 .sc-hero__coins img,
@@ -386,6 +390,791 @@ html:has(.sc) {
   height: 100%;
   object-fit: contain;
   padding: 9%;
+}
+
+/* ── 1.2 最低買取価格の保証 ── */
+/* ページの一番上に置いたとき、ヘッダーの直下が空きすぎないように */
+main > .sc-guarantee:first-child {
+  padding-top: 26px;
+}
+/* 見出しの左に女性を立たせ、体の下端を下の赤い帯に乗せる */
+.sc-heading.sc-guarantee__heading {
+  display: grid;
+  grid-template-columns: clamp(100px, 31vw, 150px) minmax(0, 1fr);
+  align-items: center;
+  margin: 0;
+}
+.sc-heading.sc-guarantee__heading::after {
+  display: none;
+}
+.sc-guarantee__staff {
+  align-self: end;
+}
+.sc-guarantee__staff img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.sc-guarantee__title {
+  padding-bottom: 14px;
+}
+.sc-heading .sc-guarantee__title h2 {
+  font-size: clamp(19px, 6.2vw, 27px);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.sc-guarantee__title::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 3px;
+  margin: 10px auto 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+}
+.sc-guarantee__badge {
+  position: relative;
+  margin: 0 auto 18px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--red);
+  color: #fff;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: clamp(17px, 5vw, 20px);
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.sc-guarantee__badge b {
+  color: #fff3c4;
+  font-size: 1.22em;
+}
+/* チラシのクーポン風（2列）。名前・写真・価格・注記の段を左右のカードで揃える */
+.sc-coupons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 8px;
+}
+.sc-coupon {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  justify-items: center;
+  padding: 9px 7px 10px;
+  border: 2px dashed #d8b9a2;
+  border-radius: 14px;
+  background: #fff8ec;
+  text-align: center;
+}
+.sc-coupon__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  justify-self: stretch;
+  margin: 0;
+}
+.sc-coupon__label {
+  align-self: stretch;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #e2263f, #b30d26);
+  box-shadow: 0 2px 0 #7d0718;
+  color: #fff;
+  font-size: clamp(16px, 5vw, 20px);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.sc-coupon__name {
+  color: var(--ink);
+  font-size: clamp(12.5px, 3.7vw, 15px);
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: wrap;
+}
+.sc-coupon__photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: 100%;
+  max-width: 120px;
+  aspect-ratio: 1;
+  margin: 4px 0 2px;
+  border-radius: 10px;
+  background: #fff;
+}
+.sc-coupon__photo img {
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+}
+.sc-coupon__photo i {
+  color: var(--gold);
+  font-size: 56px;
+  line-height: 1;
+}
+.sc-coupon__cash {
+  position: absolute;
+  top: -4px;
+  left: -8px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #d7132c;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+}
+/* 黄色い丸に赤い太字の吹き出し（チラシと同じ見せ方） */
+.sc-coupon__bubble {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: clamp(60px, 17.5vw, 68px);
+  height: clamp(60px, 17.5vw, 68px);
+  border-radius: 50%;
+  background: #ffe600;
+  color: #e50012;
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", var(--font-noto-sans-jp), sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  white-space: nowrap;
+  transform: rotate(-12deg);
+}
+.sc-coupon__bubble > span {
+  font-size: clamp(10.5px, 3.1vw, 12px);
+}
+.sc-coupon__bubble > span:nth-child(2) {
+  font-size: clamp(8.5px, 2.5vw, 10px);
+}
+.sc-coupon__bubble > span:last-child {
+  margin-top: -1px;
+  line-height: 1;
+  font-size: clamp(18px, 5.4vw, 21px);
+  letter-spacing: -0.02em;
+}
+.sc-coupon__bubble b {
+  font-size: 1.55em;
+  font-weight: 900;
+}
+/* 写真の右上：写真にかぶりすぎないよう、カードの端近くまで右へ出す（幅が狭いと右の余白が無いので少しだけ） */
+.sc-coupon__bubble--1 {
+  top: -6px;
+  right: calc(-1 * clamp(14px, 18.3vw - 43px, 28px));
+}
+/* 壊れたスマホ（右の列）：画面割れが見えるよう、カードの外の余白までさらに右へ */
+.sc-coupon--smartphone .sc-coupon__photo .sc-coupon__bubble--1 {
+  right: calc(-1 * clamp(20px, 27vw - 66px, 40px));
+}
+.sc-coupon__bubble--2 {
+  bottom: -4px;
+  left: -12px;
+  transform: rotate(-8deg);
+}
+.sc-coupon__offer {
+  align-self: end;
+}
+/* 写真の下の空いた所に並べる吹き出し（コスメ・香水）：2つを少し重ねて、互い違いに傾ける */
+.sc-coupon__appeals {
+  display: flex;
+  justify-content: center;
+  margin: 2px 0 2px;
+}
+.sc-coupon__appeals .sc-coupon__bubble {
+  position: static;
+  flex: none;
+}
+.sc-coupon__appeals .sc-coupon__bubble--1 {
+  transform: rotate(-10deg);
+}
+.sc-coupon__appeals .sc-coupon__bubble--2 {
+  margin-left: -6px;
+  transform: rotate(8deg) translateY(3px);
+}
+.sc-coupon__price {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  white-space: nowrap;
+}
+.sc-coupon__min {
+  margin-right: 2px;
+  color: var(--ink);
+  font-size: clamp(11px, 3.3vw, 13px);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  writing-mode: vertical-rl;
+}
+/* 赤い数字に黄色い縁とうっすら影。チラシの金額の見せ方 */
+.sc-coupon__num,
+.sc-coupon__welcome {
+  color: #e0102b;
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", var(--font-noto-sans-jp), sans-serif;
+  font-weight: 900;
+  text-shadow:
+    2px 0 0 #ffd23a, -2px 0 0 #ffd23a, 0 2px 0 #ffd23a, 0 -2px 0 #ffd23a,
+    1.5px 1.5px 0 #ffd23a, -1.5px 1.5px 0 #ffd23a, 1.5px -1.5px 0 #ffd23a, -1.5px -1.5px 0 #ffd23a,
+    2px 3.5px 3px rgba(80, 20, 0, 0.35);
+}
+.sc-coupon__num {
+  font-size: clamp(30px, 9.4vw, 40px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.sc-coupon__num--long {
+  font-size: clamp(24px, 7.4vw, 32px);
+}
+.sc-coupon__num small {
+  margin-left: 1px;
+  font-size: 0.5em;
+}
+/* 度数で金額が分かれるテレカ：度数の札の下に金額を置き、2段に並べる */
+.sc-coupon__tiers {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+.sc-coupon__tiers > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.sc-coupon__tiers dt {
+  padding: 0 8px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font-size: clamp(10.5px, 3.1vw, 12px);
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.sc-coupon__tiers dd {
+  margin: 1px 0 0;
+  font-size: clamp(26px, 8vw, 34px);
+  line-height: 1.05;
+}
+.sc-coupon__buy {
+  margin: 2px 0 0;
+  color: #e0102b;
+  font-size: clamp(13px, 4vw, 16px);
+  font-weight: 900;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.sc-coupon__notes {
+  margin: 5px 0 0;
+  padding: 0;
+  color: var(--sub);
+  font-size: 10.5px;
+  line-height: 1.4;
+  list-style: none;
+  text-align: left;
+  text-wrap: wrap;
+}
+/* 品目が奇数のとき、最後の1枚は真ん中に置く */
+.sc-coupons > .sc-coupon:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - 4px);
+}
+.sc-coupon.sc-coupon--wide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 12px;
+}
+.sc-coupon--wide .sc-coupon__photo {
+  flex: none;
+  width: 100px;
+  margin: 0;
+}
+.sc-coupon__wide-name {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(14px, 4.1vw, 16px);
+  font-weight: 700;
+  line-height: 1.4;
+  text-wrap: wrap;
+}
+.sc-coupon__welcome {
+  margin: 4px 0 0;
+  font-size: clamp(26px, 8vw, 32px);
+  line-height: 1.1;
+}
+
+/* こんなお品物も買取歓迎（金額の保証がない物）：3列、最後の段は真ん中に寄せる */
+.sc-welcome {
+  margin-top: 22px;
+}
+.sc-welcome__band {
+  margin: 0 0 12px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: var(--enji);
+  color: #fff;
+  font-family: var(--serif);
+  font-size: clamp(17px, 5vw, 20px);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+}
+.sc-welcome__band b {
+  color: #fff3c4;
+  font-size: 1.15em;
+}
+.sc-welcome__list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px 8px;
+  margin: 0 0 12px;
+}
+.sc-welcome__list > li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  grid-column: span 2;
+  padding: 8px 5px 9px;
+  border: 2px dashed #d8b9a2;
+  border-radius: 12px;
+  background: #fff8ec;
+  text-align: center;
+}
+.sc-welcome__list > li:nth-last-child(2):nth-child(3n + 1) {
+  grid-column: 2 / span 2;
+}
+.sc-welcome__place {
+  padding: 0 8px;
+  border-radius: 99px;
+  background: var(--enji);
+  color: #fff;
+  font-size: clamp(10.5px, 3.1vw, 12px);
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.sc-welcome__photo {
+  width: 100%;
+  max-width: 96px;
+  aspect-ratio: 1;
+  margin: 6px 0 4px;
+  border-radius: 8px;
+  background: #fff;
+}
+.sc-welcome__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 6%;
+}
+.sc-welcome__name {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(13px, 3.9vw, 15px);
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* 中には、こんな金額になる物も（買取実績） */
+.sc-record {
+  margin-top: 22px;
+}
+.sc-record__lead {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(19px, 5.8vw, 23px);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: wrap;
+}
+.sc-record__card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 12px 14px;
+  border: 2.5px solid #d4a63a;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #fffaf0 0%, #fff3d6 100%);
+  box-shadow: 0 4px 14px rgba(150, 100, 20, 0.15);
+}
+.sc-record__ribbon {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  padding: 2px 16px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #e2263f, #b30d26);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.sc-record__photo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: clamp(104px, 34vw, 140px);
+  aspect-ratio: 1;
+  border-radius: 10px;
+  background: #fff;
+}
+.sc-record__photo img {
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+}
+.sc-record__body {
+  min-width: 0;
+}
+.sc-record__maker {
+  margin: 0;
+  color: var(--sub);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.sc-record__name {
+  margin: 1px 0 6px;
+  color: var(--ink);
+  font-size: clamp(13px, 3.9vw, 15px);
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: wrap;
+}
+.sc-record__price {
+  margin: 0;
+  white-space: nowrap;
+}
+.sc-record__label {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 700;
+}
+.sc-record__price .sc-coupon__num {
+  font-size: clamp(30px, 9.6vw, 40px);
+}
+
+/* ── 1.3 田中さんの例 ── */
+.sc-case__card {
+  margin-top: 40px;
+  padding: 0 12px 14px;
+  border: 1px solid var(--gold-light);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(84, 12, 24, 0.08);
+}
+/* 顔の丸と名前の札：カードの上の縁にかぶせる */
+.sc-case__who {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: -34px 0 14px;
+}
+.sc-case__face {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #f6e8d2;
+  box-shadow: 0 2px 6px rgba(84, 12, 24, 0.15);
+  overflow: hidden;
+}
+.sc-case__face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sc-case__name {
+  margin-left: -18px;
+  padding: 6px 18px 6px 28px;
+  border: 1.5px solid #dcc07e;
+  border-radius: 99px;
+  background: linear-gradient(#fff, #fbf3e2);
+  font-family: var(--serif);
+  font-size: clamp(17px, 5.2vw, 21px);
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+/* 業者に頼んだとき ▶ 出張買取のとき */
+.sc-case__compare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 11px minmax(0, 1.32fr);
+  gap: 3px;
+  align-items: stretch;
+}
+.sc-case__compare > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  text-align: center;
+}
+.sc-case__compare p {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: wrap;
+}
+.sc-case__compare b {
+  font-family: var(--serif);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.sc-case__compare b small {
+  font-size: 0.5em;
+}
+.sc-case__compare span {
+  font-weight: 700;
+}
+.sc-case__cost {
+  padding: 10px 4px 12px;
+  background: #eeebe7;
+  color: #4a403c;
+}
+.sc-case__cost .sc-case__tag {
+  margin-bottom: 6px;
+  padding: 1px 10px;
+  border-radius: 99px;
+  background: #fff;
+  font-size: clamp(10.5px, 3.1vw, 12px);
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.sc-case__cost p,
+.sc-case__cost > span:last-child {
+  font-size: clamp(13px, 3.9vw, 15.5px);
+}
+.sc-case__cost b {
+  margin: 4px 0 2px;
+  color: #3a302c;
+  font-size: clamp(21px, 6.6vw, 27px);
+  letter-spacing: -0.02em;
+}
+.sc-case__arrow {
+  align-self: center;
+  height: 26px;
+  background: linear-gradient(#f0d27a, #b98a2c);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.sc-case__gain {
+  position: relative;
+  padding: 12px 6px 14px;
+  border: 2px solid #e3be6a;
+  background: radial-gradient(120% 90% at 50% 0%, #a51b33, #6a0b1b);
+  box-shadow: inset 0 0 0 2px rgba(255, 226, 150, 0.25), 0 4px 10px rgba(84, 12, 24, 0.25);
+  color: #fff;
+}
+.sc-case__gain p {
+  position: relative;
+  padding: 0 10px;
+  font-size: clamp(12.5px, 3.9vw, 16px);
+}
+/* 見出しの両側の金の斜線 */
+.sc-case__gain p::before,
+.sc-case__gain p::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  width: 2px;
+  height: 16px;
+  border-radius: 2px;
+  background: #e8c56c;
+}
+.sc-case__gain p::before {
+  left: 0;
+  transform: rotate(-28deg);
+}
+.sc-case__gain p::after {
+  right: 0;
+  transform: rotate(28deg);
+}
+.sc-case__gain b {
+  margin-top: 2px;
+  padding-bottom: 6px;
+  background: linear-gradient(#fff6cf 15%, #ffd65a 55%, #d99a24 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(34px, 11vw, 46px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  filter: drop-shadow(0 2px 0 rgba(60, 5, 14, 0.55));
+}
+/* 金額の下の金の弧 */
+.sc-case__gain b + span {
+  position: relative;
+  z-index: 1;
+  margin-right: 20px;
+  font-size: clamp(17px, 5.2vw, 21px);
+  letter-spacing: 0.04em;
+}
+.sc-case__gain b + span::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -7px;
+  width: clamp(96px, 32vw, 130px);
+  height: 11px;
+  /* 線で描くと下に細い線が残るので、両端の細い弧を絵で置く */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 12' preserveAspectRatio='none'%3E%3Cpath d='M0 11C35 3 85 0 130 2C88 4 40 8 0 11Z' fill='%23e8c56c'/%3E%3C/svg%3E")
+    no-repeat center / 100% 100%;
+  transform: translateX(-56%);
+}
+.sc-case__coins {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: clamp(32px, 10vw, 44px);
+  height: auto;
+  pointer-events: none;
+}
+/* 使っていないものが、こんな金額に。 */
+.sc-case__lead {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 18px 0 10px;
+  font-size: clamp(15.5px, 4.4vw, 19px);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+.sc-case__lead > span {
+  text-wrap: wrap;
+}
+.sc-case__lead em {
+  color: var(--enji);
+  font-style: normal;
+}
+.sc-case__lead::before,
+.sc-case__lead::after {
+  content: "";
+  flex: none;
+  width: 2.5px;
+  height: 22px;
+  border-radius: 2px;
+  background: #d9b25c;
+  transform: rotate(-28deg);
+}
+.sc-case__lead::after {
+  transform: rotate(28deg);
+}
+.sc-case__list {
+  margin: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: clamp(14px, 4.2vw, 16.5px);
+}
+.sc-case__list > div {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 7px 12px;
+  border-bottom: 1px solid rgba(168, 128, 44, 0.14);
+  background: #fff;
+}
+.sc-case__list > div:nth-child(odd) {
+  background: #f9f3e8;
+}
+.sc-case__list > div:last-child {
+  border-bottom: 0;
+}
+.sc-case__list dt {
+  flex: 1;
+  min-width: 0;
+}
+.sc-case__list dt small {
+  margin-left: 6px;
+  color: var(--sub);
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+.sc-case__list dd {
+  margin: 0;
+  font-weight: 800;
+  white-space: nowrap;
+}
+/* 買取金額 合計：えんじの帯 */
+.sc-case__total {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  border: 2px solid #e3be6a;
+  border-radius: 14px;
+  background: linear-gradient(#a51b33, #6a0b1b);
+  box-shadow: 0 4px 10px rgba(84, 12, 24, 0.22);
+  color: #fff;
+}
+.sc-case__total dt {
+  padding-right: 14px;
+  border-right: 1.5px solid rgba(255, 255, 255, 0.5);
+  font-size: clamp(16px, 4.9vw, 20px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.sc-case__total dd {
+  margin: 0 0 0 14px;
+  font-family: var(--serif);
+  font-size: clamp(32px, 10vw, 42px);
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.sc-case__total dd small {
+  font-size: 0.55em;
+}
+.sc-case__note {
+  margin: 8px 0 0;
+  text-align: center;
+  color: var(--sub);
+  font-size: 12.5px;
+}
+.sc-case__refresh {
+  margin: 22px 0 0;
+  text-align: center;
+  font-size: 17.5px;
+  line-height: 1.6;
+  color: var(--sub);
+  text-wrap: wrap;
+}
+.sc-case__refresh b {
+  display: block;
+  color: var(--enji);
+  font-family: var(--serif);
+  font-size: clamp(22px, 6.4vw, 26px);
 }
 
 /* ── 1.5 片付けで出てくる物 ── */
@@ -1812,12 +2601,6 @@ html:has(.sc) {
   }
 }
 
-/* 360〜379px 幅：女性を少し小さくして、立てた指と「伺います」の間をあける */
-@media (max-width: 379px) {
-  .sc-hero__staff {
-    width: 170px;
-  }
-}
 @media (max-width: 359px) {
   .sc {
     --gutter: 16px;
@@ -1870,17 +2653,10 @@ html:has(.sc) {
   .sc-top__tel small {
     display: none;
   }
-  .sc-hero__staff {
-    width: 156px;
-  }
   .sc-hero__visit {
-    left: 164px;
     font-size: 15.5px;
   }
   .sc-hero__visit b {
     font-size: 27px;
-  }
-  .sc-hero__item--bag {
-    display: none;
   }
 }
