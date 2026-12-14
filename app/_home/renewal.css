@@ -285,6 +285,14 @@
   }
 }
 
+/* マウスで操作する PC では、押しても電話アプリが開かないように（番号を見せるだけ）。タブレットは押せばかかる */
+@media (hover: hover) and (pointer: fine) {
+  .rn-header-tel {
+    pointer-events: none;
+    cursor: default;
+  }
+}
+
 .rn-menu {
   position: relative;
   margin-left: auto;
@@ -1235,15 +1243,27 @@
   overflow-wrap: anywhere;
 }
 
+/* 電話番号は大きく、カードの真ん中に（狭いスマホでも 1 行に収まる大きさまで）。
+ * 真ん中に置くのは番号の文字だけ。電話のマークは数に入れず、番号の左にはみ出させる */
 .rn-shop-tel {
+  position: relative;
   display: inline-flex;
+  align-self: center;
   align-items: center;
-  gap: 8px;
-  margin-top: 14px;
+  margin-top: 22px;
   font-family: var(--font-noto-serif-jp), serif;
-  font-size: 28px;
+  font-size: clamp(30px, 9vw, 38px);
   font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
   color: var(--rn-red);
+}
+
+.rn-shop-tel i {
+  position: absolute;
+  right: 100%;
+  margin-right: 0.3em;
+  font-size: 0.85em;
 }
 
 .rn-shop-btn {
