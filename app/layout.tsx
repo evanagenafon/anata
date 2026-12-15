@@ -4,6 +4,7 @@ import { Noto_Sans_JP, Noto_Serif_JP } from "next/font/google";
 import Script from "next/script";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import ClickTracker from "./_analytics/ClickTracker";
+import { YJ_SITE_GENERAL_TAG } from "./_analytics/yahooAds";
 import { OG_IMAGE } from "./_seo/business";
 import "./globals.css";
 
@@ -15,6 +16,9 @@ const GA_ID =
 // Microsoft Clarity（ヒートマップ・録画）のプロジェクト ID。GA と同じく本番でだけ計測する
 const CLARITY_ID =
   process.env.NEXT_PUBLIC_CLARITY_ID ?? (process.env.NODE_ENV === "production" ? "zspzvyhnvx" : undefined);
+
+// LINEヤフー広告のサイトジェネラルタグ。GA と同じく本番でだけ読み込む（手元では NEXT_PUBLIC_YJ_TAG=1 で試せる）
+const YJ_TAG = process.env.NEXT_PUBLIC_YJ_TAG === "1" || process.env.NODE_ENV === "production";
 
 const notoSans = Noto_Sans_JP({
   subsets: ["latin"],
@@ -82,6 +86,12 @@ export default function RootLayout({
         {GA_ID && <ClickTracker />}
       </body>
       {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
+      {YJ_TAG && (
+        <>
+          <Script id="yj-ytag-init" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: YJ_SITE_GENERAL_TAG }} />
+          <Script id="yj-ytag" strategy="afterInteractive" src="https://s.yimg.jp/images/listing/tool/cv/ytag.js" />
+        </>
+      )}
       {CLARITY_ID && (
         // id を "clarity" にすると、window.clarity がこの script 要素を指してしまい計測が始まらないので別名にする
         <Script

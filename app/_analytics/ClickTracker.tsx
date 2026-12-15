@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { sendGAEvent } from "@next/third-parties/google";
+import { YJ_CONV_IO, YJ_CONV_LABELS } from "./yahooAds";
 
 // 押された場所を、ページ内のどのあたりかで言い表す
 function placeOf(el: Element): string {
@@ -15,9 +16,14 @@ function placeOf(el: Element): string {
 // Microsoft Clarity のタグが読み込まれていれば window.clarity がある（本番だけ）
 type ClarityFn = (command: "event" | "set", ...args: string[]) => void;
 
+// LINEヤフー広告のサイトジェネラルタグが読み込まれていれば window.ytag がある（本番だけ）
+type YtagFn = (command: { type: string; config: Record<string, string> }) => void;
+
 /**
  * 電話・LINE・Googleマップのリンクが押された回数を GA4 に送る。
  * Clarity にも同じ名前のイベントとして送り、押した人の録画だけを絞り込めるようにする。
+ * 電話と LINE は、LINEヤフー広告にもコンバージョンとして送る（マップは送らない）。
+ * LINE のリンクは新しいタブで開くので、送っている途中でページが閉じることはない。
  * リンク 1 つずつに仕掛けず、ページ全体のクリックをここで拾う。
  */
 export default function ClickTracker() {
@@ -40,6 +46,19 @@ export default function ClickTracker() {
       if (typeof clarity === "function") {
         clarity("event", event);
         clarity("set", "click_place", place);
+      }
+      const label = YJ_CONV_LABELS[event];
+      const ytag = (window as unknown as { ytag?: YtagFn }).ytag;
+      if (label && typeof ytag === "function") {
+        ytag({
+          type: "yjad_conversion",
+          config: {
+            yahoo_ydn_conv_io: YJ_CONV_IO,
+            yahoo_ydn_conv_label: label,
+            yahoo_ydn_conv_transaction_id: "",
+            yahoo_ydn_conv_value: "0",
+          },
+        });
       }
     };
     document.addEventListener("click", onClick, { capture: true });
