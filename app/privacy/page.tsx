@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const TEL = "0120-921-464";
 const TEL_HREF = "tel:0120921464";
 const ENACTED = "2026年11月30日";
-const REVISED = "2026年12月14日";
+const REVISED = "2026年12月15日";
 
 // 本文。text は段落、list は箇条書き
 const SECTIONS: { title: string; text?: string[]; list?: string[]; after?: string[] }[] = [
@@ -63,9 +63,11 @@ const SECTIONS: { title: string; text?: string[]; list?: string[]; after?: strin
     ],
   },
   {
-    title: "6. アクセス解析ツールの利用",
+    title: "6. アクセス解析ツールと広告配信サービスの利用",
     text: [
       "当サイトは、ご利用状況を把握してサービスを改善するため、Google アナリティクスと Microsoft Clarity を利用しています。Cookie などを使って、閲覧されたページ、ボタンが押された回数、ページ内でのスクロールやタップの位置などを集めますが、個人を特定する情報は含みません。これらの情報は Google および Microsoft にも送られ、各社のプライバシーポリシー（Google：https://policies.google.com/privacy、Microsoft：https://privacy.microsoft.com/privacystatement）に従って取り扱われます。Cookie は、ブラウザの設定で無効にできます。",
+      // LINEヤフー広告の「広告データ利用基準 第2章第2節」で、タグを置くサイトに書くよう求められている 2 点（取得・利用することと、オプトアウトの手段）
+      "また当サイトは、LINEヤフー株式会社をはじめとする第三者が提供する広告配信サービス（LINEヤフー広告）を利用しています。そのため、これらの第三者が Cookie などによって、当サイトへの訪問や行動の履歴（閲覧されたページ、電話や LINE のボタンが押されたことなど）を取得、利用することがあります。取得された情報は、各社のプライバシーポリシーに従って取り扱われます。これらの情報を広告配信に使うことは、LINEヤフー株式会社のオプトアウトのページ（https://btoptout.yahoo.co.jp/optout/index.html）から停止できます。",
     ],
   },
   {
